@@ -1,3 +1,6 @@
+<!-- Github repo: https://github.com/kyockers/yockers-capstone
+Live link: https://kyockers.github.io/yockers-capstone/ -->
+
 <!DOCTYPE html>
 <html lang="en">
 <!-- 
@@ -36,25 +39,22 @@ the external Google fonts and CSS stylesheet.
 The <header> element contains the site's logo and navigation controls.
 The <div> element groups the logo, menu button, and navigation links.
 The <a> element makes the SVG logo a back-to-top link.
-The <svg> element draws the circular logo and its KY lettering.
 This section creates the site header and logo link.
-<header class="site-header">    Assigns the "site-header" class to the header.
-<div class="header-inner">      Assigns the "header-inner" class to the grouping container.
-<a href="#top" aria-label="Back to top">  Links to the element with id "top" and gives the icon-only link an accessible name.
-<svg viewBox="0 0 50 50" width="48" height="48">  Sets the SVG drawing area and size
-aria-hidden="true"              Hides the drawing from screen readers
-<circle ...>                    Makes the green circular background
-<text ...>                      Draws the white KY letters inside the circle
+<header>...</header>          Creates the header container
+class="brand"                 Assigns a style class to the element
+<div>...</div>                Creates a container to hold the navigation
+<a href="#top"                Assigns a navigation ID to the element
+aria-label="Back to top">     Gives the icon-only link an accessible name
+<img src="...">               Loads the handmade .svg logo
+alt="..."                     Description of the image for screen readers
 -->
   <header class="site-header">
     <div class="header-inner">
-      <a href="#top" aria-label="Back to top">
-        <svg viewBox="0 0 50 50" width="48" height="48" aria-hidden="true">
-          <circle cx="25" cy="25" r="24" fill="#669900" />
-          <text x="12" y="32" fill="#ffffff" font-family="MuseoModerno, system-ui, sans-serif" font-size="20" font-weight="700">KY</text>
-      </svg>
-  </a>
+      <a href="#top" class="brand" aria-label="Back to top">
+        <img src="img/logo.svg" alt="KY monogram logo in white and bright yellow, surrounded by a wide, rounded purple border" class="brand-logo">
+      </a>
 
+  
 <!-- NAVIGATION -->
 <!--
 The <button> element controls the mobile navigation menu.
@@ -72,45 +72,37 @@ aria-label="Open menu"         Gives the hamburger button a screen-reader access
 <ul class="navlinks">          Assigns the "navlinks" class to the navigation links
 <a href="...">                 Links to another page in the site
 -->
-      <!-- begin hamburger menu button -->
+<!-- Hamburger Button -->
       <button type="button" class="menu-toggle" aria-expanded="false" aria-controls="primary-nav"
         aria-label="Open menu">
         <span class="bar"></span><span class="bar"></span><span class="bar"></span>
-      </button>
-      <!-- end hamburger menu button-->
+      </button> <!-- /hamburger button-->
 
-      <!-- begin navigation menu -->
+<!-- Primary Nav Menu -->
       <nav id="primary-nav" class="primary-nav" aria-label="primary navigation">
         <ul class="navlinks">
-          <!-- list items -->
-          <li><a href="index.html">home</a></li>
-          <li><a href="gallery.html">portfolio</a></li>
-          <li><a href="services.html">skills</a></li>
+          <li><a href="index.html">home</a></li>          
           <li><a href="about.html">about</a></li>
+          <li><a href="services.html">skills</a></li>
+          <li><a href="gallery.html">portfolio</a></li>
           <li><a href="contact.html">contact</a></li>
-          <!-- end list items -->
         </ul>
-      </nav>
-      <!-- end nav menu -->
-    </div>
+      </nav> <!-- /navigation -->
+    </div> <!-- /header-inner -->
   </header>
 
-
 <!--  BACKDROP FOR MOBILE NAV  -->
-<!--
-The <div> element creates a hidden backdrop behind the mobile navigation drawer.
+<!-- The <div> element creates a hidden backdrop behind the mobile navigation drawer.
 <div class="nav-backdrop">...</div>   Creates the backgdrops container and assigns it the class nav-backdrop
-hidden                                Backdrop is hidden on page load 
--->
+hidden                                Backdrop is hidden on page load -->
   <div class="nav-backdrop" hidden></div>
 
 
+
 <!--  MAIN  -->
-<!--
-The <main> element holds the homepage's primary content.
+<!-- The <main> element holds the homepage's primary content.
 <main>...</main>  Creates the container
-id="top"          Assigns it the ID top, used as the brand logo's back-to-top link target
--->
+id="top"          Assigns it the ID top, used as the brand logo's back-to-top link target -->
   <main id="top">
 
 <!--  HERO SECTION  -->
@@ -121,16 +113,16 @@ The <span> elements group text for styleing.
 The <p> element contains the tagline.
 The <a> element contains the primary CTA link.
 This section creates the hero headline, tagline, and portfolio link.
-<section class="hero">  Creates the hero section's container and Aassigns it the hero class
+<section class="hero">  Creates the hero section's container and assigns it the hero class
 <span class="...">      Groups text segments for styling
 <p class="tagline">     Creates the hero tagline and assigns the tagline class
 -->
     <section class="hero">
-      <h1>code<span class="hero-teal">with</span>imagination.<br><br>
+      <h1>code<span class="hero-teal">with</span>imagination<br><br>
         <span class="hero-bold-green">design</span><span class="hero-green">with</span><span
-          class="hero-bold-green">intention.</span>
+          class="hero-bold-green">intention</span>
       </h1>
-      <p class="tagline">graphic design and web development for the modern age</p>
+      <p class="tagline">graphic design and web development for the modern age.</p>
 
 
 <!--  PRIMARY CTA (portfolio)  -->
@@ -138,7 +130,10 @@ This section creates the hero headline, tagline, and portfolio link.
 <a href="gallery.html">...</a>    Creates a link to the portfolio page
 class="primary-cta"               Assigns it the primary-cta class
 -->
-      <a href="gallery.html" class="primary-cta">explore my<br>portfolio</a>
+      <div class="hero-btn">
+        <a href="gallery.html" class="primary-cta">contact<br>me!</a>
+      </div>
+  </main>
     </section>
 
 
@@ -162,20 +157,20 @@ This section creates three featured skill cards (Web Development, Graphic Design
       <div class="feature-gallery">
         <article class="feature-card">
           <img src="img/web-icon.png" class="feature-icon" alt="teal cartoon web browser with fake code on the screen">
-          <h2>Web Development</h2>
-          <p>HTML, CSS, SQL, Python, & AI Workflows.</p>
+          <h3>Web Development</h3>
+          <p>HTML, CSS, SQL, Python, &amp; AI Workflows</p>
           <a href="gallery.html#web">view websites</a>
         </article>
         <article class="feature-card">
           <img src="img/design-icon.png" class="feature-icon" alt="teal cartoon monitor with a bright green ruler pencil on its screen">
-          <h2>Graphic Design</h2>
-          <p>Adobe CS, Keynote, PowerPoint, Canva, & ArcGIS.</p>
+          <h3>Graphic Design</h3>
+          <p>Adobe CS, Keynote, PowerPoint, Canva, &amp; ArcGIS</p>
           <a href="gallery.html#design">view design</a>
         </article>
         <article class="feature-card">
           <img src="img/art-icon.png" class="feature-icon" alt="teal cartooon paint tube squeezing out bright green paint">
-          <h2>Visual Art</h2>
-          <p>Illustration, Watercolor, & Mixed Media.</p>
+          <h3>Visual Art</h3>
+          <p>Illustration, Watercolor, &amp; Mixed Media</p>
           <a href="gallery.html#art">view artwork</a>
         </article>
       </div>
@@ -189,8 +184,8 @@ The <a> element links visitors to the contact page.
 <div>...</div>      Creates the button's container and assigns it the cta-button class
 <a href="...></a>   Creates the contact page link, assigns it the secondary-cta class
 -->
-    <div class="cta-button">
-      <a href="contact.html" class="secondary-cta">contact<br>me!</a>
+    <div class="secondary-cta-button">
+      <a href="contact.html" class="secondary-cta-link">contact<br>me!</a>
     </div>
   </main>
 
