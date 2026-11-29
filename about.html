@@ -1,3 +1,42 @@
+<!-- Github repo: https://github.com/kyockers/yockers-capstone
+Live link: https://kyockers.github.io/yockers-capstone/ -->
+
+<!DOCTYPE html>
+<html lang="en">
+<!-- 
+The <!DOCTYPE html> declaration identifies the document as HTML5.
+The <html lang="en"> element identifies English as the page language.
+The <head> element contains information used by the browser.
+This section sets character encoding, configures the viewport, adds a page title, and links to 
+the external Google fonts and CSS stylesheet.
+<link rel="preconnect"> starts connections to the Google Fonts servers early.
+<link href="..." rel="stylesheet"> loads the selected Google Fonts.
+<meta charset="UTF-8"> sets character encoding for the page.
+<meta name="viewport" content="width=device-width, initial-scale=1.0"> sets the layout viewport to the device width and the initial zoom to 1.
+<title>...</title> adds page title content.
+<link rel="stylesheet" href="css/style.css"> links to the external CSS stylesheet.
+-->
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>About Me | Kimberley Yockers</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=MuseoModerno:ital,wght@0,100..900;1,100..900&family=Nunito+Sans:ital,opsz,wght@0,6..12,200..1000;1,6..12,200..1000&family=SUSE+Mono:ital,wght@0,100..800;1,100..800&display=swap"
+    rel="stylesheet">
+
+  <link rel="stylesheet" href="css/style.css">
+</head>
+
+<!-- The <body> element contains the webpage's visible content, and is assigned the container class. -->
+
+<body class="container">
+
+
 <!DOCTYPE html>
 <html lang="en">
 <!-- 
@@ -17,7 +56,7 @@ the external Google fonts and CSS stylesheet.
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-  <title>About | Kimberley Yockers</title>
+  <title>Graphic Design & Web Development | Kimberley Yockers</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -28,10 +67,7 @@ the external Google fonts and CSS stylesheet.
   <link rel="stylesheet" href="css/style.css">
 </head>
 
-
-<!-- 
-The <body> element contains the webpage's visible content, and is assigned the container class. 
--->
+<!-- The <body> element contains the webpage's visible content, and is assigned the container class. -->
 <body class="container">
 
 <!-- HEADER -->
@@ -39,25 +75,21 @@ The <body> element contains the webpage's visible content, and is assigned the c
 The <header> element contains the site's logo and navigation controls.
 The <div> element groups the logo, menu button, and navigation links.
 The <a> element makes the SVG logo a back-to-top link.
-The <svg> element draws the circular logo and its KY lettering.
 This section creates the site header and logo link.
-<header class="site-header">    Assigns the "site-header" class to the header.
-<div class="header-inner">      Assigns the "header-inner" class to the grouping container.
-<a href="#top" aria-label="Back to top">  Links to the element with id "top" and gives the icon-only link an accessible name.
-<svg viewBox="0 0 50 50" width="48" height="48">  Sets the SVG drawing area and size
-aria-hidden="true"              Hides the drawing from screen readers
-<circle ...>                    Makes the green circular background
-<text ...>                      Draws the white KY letters inside the circle
+<header>...</header>          Creates the header container
+class="brand"                 Assigns a style class to the element
+<div>...</div>                Creates a container to hold the navigation
+<a href="#top"                Assigns a navigation ID to the element
+aria-label="Back to top">     Gives the icon-only link an accessible name
+<img src="...">               Loads the handmade .svg logo
+alt="..."                     Description of the image for screen readers
 -->
   <header class="site-header">
     <div class="header-inner">
-      <a href="#top" aria-label="Back to top">
-        <svg viewBox="0 0 50 50" width="48" height="48" aria-hidden="true">
-          <circle cx="25" cy="25" r="24" fill="#669900" />
-          <text x="12" y="32" fill="#ffffff" font-family="MuseoModerno, system-ui, sans-serif" font-size="20" font-weight="700">KY</text>
-      </svg>
-  </a>
-
+      <a href="#top" class="brand" aria-label="Back to top">
+        <img src="img/logo.svg" alt="KY monogram logo in white and bright yellow, surrounded by a wide, rounded purple border" class="brand-logo">
+      </a>
+  
 <!-- NAVIGATION -->
 <!--
 The <button> element controls the mobile navigation menu.
@@ -75,50 +107,173 @@ aria-label="Open menu"         Gives the hamburger button a screen-reader access
 <ul class="navlinks">          Assigns the "navlinks" class to the navigation links
 <a href="...">                 Links to another page in the site
 -->
-      <!-- begin hamburger menu button -->
+<!-- Hamburger Button -->
       <button type="button" class="menu-toggle" aria-expanded="false" aria-controls="primary-nav"
         aria-label="Open menu">
         <span class="bar"></span><span class="bar"></span><span class="bar"></span>
-      </button>
-      <!-- end hamburger menu button-->
+      </button> <!-- /hamburger button-->
 
-      <!-- begin navigation menu -->
+<!-- Primary Nav Menu -->
       <nav id="primary-nav" class="primary-nav" aria-label="primary navigation">
         <ul class="navlinks">
-          <!-- list items -->
-          <li><a href="index.html">home</a></li>
-          <li><a href="gallery.html">portfolio</a></li>
-          <li><a href="services.html">skills</a></li>
+          <li><a href="index.html">home</a></li>          
           <li><a href="about.html">about</a></li>
+          <li><a href="services.html">skills</a></li>
+          <li><a href="gallery.html">portfolio</a></li>
           <li><a href="contact.html">contact</a></li>
-          <!-- end list items -->
         </ul>
-      </nav>
-      <!-- end nav menu -->
-    </div>
+      </nav> <!-- /navigation -->
+    </div> <!-- /header-inner -->
   </header>
 
-
 <!--  BACKDROP FOR MOBILE NAV  -->
-<!--
-The <div> element creates a hidden backdrop behind the mobile navigation drawer.
+<!-- The <div> element creates a hidden backdrop behind the mobile navigation drawer.
 <div class="nav-backdrop">...</div>   Creates the backgdrops container and assigns it the class nav-backdrop
-hidden                                Backdrop is hidden on page load 
--->
+hidden                                Backdrop is hidden on page load -->
   <div class="nav-backdrop" hidden></div>
 
 
-<!--  MAIN  -->
-<!--
-The <main> element holds the homepage's primary content.
-<main>...</main>  Creates the container
-id="top"          Assigns it the ID top, used as the brand logo's back-to-top link target
-<h1>...</h1>      Adds a temporary page title, assigns it the filler-title class
--->
-    <main id="top">
-        <h1 class="filler-title">About</h1>
-    </main>
 
+  <!--  MAIN  -->
+<!-- The <main> element holds the About page's primary content.
+<main>...</main>  Creates the container
+id="top"          Assigns it the ID top, used as the brand logo's back-to-top link target -->
+  <main id="top">
+
+<!--  HERO SECTION  -->
+<!--
+The <section> element creates the About page's short hero.
+The <h1> element contains the page headline, with a <span> for accent styling.
+The <p class="tagline"> element contains the playful tagline.
+-->
+    <section class="hero-short">
+      <h1>about<span class="hero-teal">me</span></h1>
+      <p class="tagline">“A delight to work with!” - Everyone</p>
+    </section>
+
+<!-- BIOGRAPHY
+The <section> element groups the biography under an <h2> heading.
+The .bio-grid container arranges the image and biography text in two columns on wider screens.
+The .xl-text span styles the opening greeting. The callout contains a title and a paragraph about UX.
+-->
+    <section class="biography">
+      <h2>an essential history of yours truly</h2>
+      <div class="bio-grid">
+        <img src="img/bio-photo.jpg" class="bio-photo" alt="headshot photo of the page's author smiling happily">
+        <p>
+          <span class="xl-text">Hello, fine stranger!</span>
+          <br><br>
+          Unless you clicked the wrong link, I'll bet you're here to find out what makes such an extraordinarily
+          outstanding human being tick. Well, no one can blame you for that!
+          <br><br>
+          I'm what many experts refer to as "that rare mix of detail-oriented perfectionism, and whimsical
+          neuro-divergence." I've also got a BA in art & design, I can drive a stick shift, and played the cymbals 
+          in marching band.
+          <br><br>
+          Web development is my newest passion, so I'm back in school for another degree! I love graphic design, but I realized that I 
+          wasn't quite feeling that creative spark anymore. I didn't want to leave design entirely, because I genuinely enjoy the creative
+          process, but I needed a change. So, after a number of years designing all manner of things, I decided to put my inherent need 
+          for order to good use. "Don't let anyone tell you that loving page layout is lame," I said to myself. "You go right ahead and 
+          make that puzzle-loving brain happy. Become a web developer!"
+          <br><br>
+          So...I listened. I enrolled at NOVA that fall, and now I'm (nearly) ready to take the web development world by storm. I have 
+          loved learning web development, and I can't wait to get out there and fill the internet with my creations!</p>
+          <div class="callout info">
+            <div class="callout-title">Author's Perspective: Websites & ADHD</div>
+            <p>Having ADHD keeps life interesting; it's probably a big reason I love art & design 
+              so much. But it can also make ordinary, everyday things a frustration. My brain needs structure to make sense of 
+              information, and bad UI can make a site (or app) nearly impossible for me to use. So many websites seem designed with a 
+              "more is more" approach to UX (looking directly at <em>you,</em> imdb), and that's a huge reason I was drawn to web 
+              development. If a website looks amazing but you can't find what you need, then what's the point? On the other hand, just 
+              because a site is <em>easy</em> to use doesn't  mean it's <em>pleasant</em> to use. Bad design can be just as annoying as 
+              bad programming. When I design a site, UX is a <strong>focus</strong> instead of an afterthought. Presentation matters. 
+              Functionality matters. UX matters.</p>
+          </div> 
+      </div>
+    </section>
+
+<!--  FEATURE SECTION  -->
+<!--
+The <section> element contains the pop quiz and its <h2> heading.
+The .feature-gallery container arranges three <article> cards in a responsive grid.
+Each card contains a decorative inline SVG icon, an <h3> title, and a question.
+The <details> and <summary> elements let visitors reveal and hide each answer using a mouse or keyboard.
+SVG shape IDs connect the icons to their CSS animations. aria-hidden="true" hides decorative icons from assistive technology.
+The first answer includes an external link to the game's Wikipedia page.
+-->
+    <section id="features" class="feature-section">
+      <h2>pop quiz!</h2>
+      <div class="feature-gallery">
+        <article class="feature-card">
+          <svg id="pacman-icon" class="quiz-icon" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg"
+            aria-hidden="true">
+            <path id="pacman-top" class="quiz-icon-yellow" d="M100 100
+                    L191 58
+                    A100 100 0 0 0 9 142
+                    Z" />
+            <path id="pacman-bottom" class="quiz-icon-yellow" d="M100 100
+                    L191 141
+                    A100 100 0 0 1 9 58
+                    Z" />
+          </svg>
+          <h3>technical prowess</h3>
+          <p>What video game am I ridiculously good at?</p>
+          <details class="quiz-answer">
+            <summary>click me!</summary>
+            <p>The PS2 mega-hit, <a href="https://en.wikipedia.org/wiki/Britney%27s_Dance_Beat" target="_blank"
+                rel="noopener noreferrer" aria-label="Britney's Dance Beat Wikipedia page">Britney's Dance Beat</a>!<br>
+              My dad mastered Pac-Man. I mastered Britneys Dance Beat. Clearly, gaming excellence runs in the family.
+            </p>
+          </details>
+        </article>
+
+        <article class="feature-card">
+          <svg id="music-notes-icon" class="quiz-icon" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg"
+            aria-hidden="true">
+            <g id="music-notes-shapes" class="quiz-icon-black">
+              <ellipse id="oval-left" cx="47" cy="175" rx="30" ry="24" transform="rotate(-20 47 175)" />
+              <rect id="line-right" x="164" y="33" width="15" height="120" />
+              <polygon id="bar" points="62 60 179 35 179 0 62 25 62 60" />
+              <rect id="line-left" x="62" y="51" width="15" height="120" />
+              <ellipse id="oval-right" cx="148" cy="158" rx="31" ry="24" transform="rotate(-20 148 158)" />
+            </g>
+          </svg>
+          <h3>musical dabblings</h3>
+          <p>What weird instrument do I know how to play?</p>
+          <details class="quiz-answer">
+            <summary>click me!</summary>
+            <p>The majestic bassoon!<br>
+              As the smallest kid in 7th grade band, I felt it was my duty to play an outrageously large instrument.
+              Plus, it kind of looks like a bazooka.</p>
+          </details>
+        </article>
+
+        <article class="feature-card">
+          <svg id="star-icon" class="quiz-icon" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg"
+            aria-hidden="true">
+            <polygon id="star-shape" points="1 75 
+            72 70 
+            100 1
+            128 70
+            199 75
+            145 125
+            162 199
+            100 160
+            38 199
+            55 125
+            1 75" />
+          </svg>
+          <h3>a star is born</h3>
+          <p>What role launched my illustrious (but short-lived) acting career?</p>
+          <details class="quiz-answer">
+            <summary>click me!</summary>
+            <p>Cinderella! I landed the role because I was shorter than the competition. My talent was merely a bonus.
+            </p>
+          </details>
+        </article>
+      </div>
+    </section>
+  </main>
 
 
 <!--  FOOTER  -->
