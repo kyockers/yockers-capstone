@@ -5,7 +5,7 @@
   var btn      = document.querySelector('.menu-toggle');
   var nav      = document.getElementById('primary-nav');
   /* works like querySelector('#primary-nav'); */
-  var backdrop = document.querySelector('.nav-backdrop');   /* play with this */
+  var backdrop = document.querySelector('.nav-backdrop');   
 
   if (!btn || !nav || !backdrop) return;
   /* if NOTbtn OR NOTnav OR NOTbackdrop then return; */
@@ -29,7 +29,7 @@
 
   // Tap the backdrop
   backdrop.addEventListener('click', function () { setOpen(false); });  /* closes menu on click */
-  /* makes it so if you click the main page outside of the hamburger menu the menu goes away! */
+  /* makes it so if you click the main page outside of the hamburger menu the menu goes away */
 
   // Tap a link inside the drawer
   nav.querySelectorAll('a').forEach(function (link) {
