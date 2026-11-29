@@ -1,0 +1,53 @@
+
+<svg xmlns="http://www.w3.org/2000/svg"
+     viewBox="0 0 100 100"
+     role="img"
+     aria-labelledby="logo-title">
+
+  <title id="logo-title">KY monogram logo</title>
+
+  <!-- Transparent background -->
+  <rect width="100" height="100" fill="none"/>
+
+  <!-- BOTTOM vertical stripe -->
+  <rect x="45" y="62"
+        width="7" height="38"
+        fill="#f3f3f3"/>
+
+  <!-- Green curved outline -->
+
+<path
+  d="M4 22
+     H55
+     Q71 22 71 38
+     V63
+     Q71 79 55 79
+     H20
+     Q4 79 4 63
+     Z"
+  fill="none"
+  stroke="#502e77"
+  stroke-width="8"
+/>
+
+
+  <!-- KY initials -->
+  <text x="15" y="62"
+        fill="#ffcc02"
+        font-family="MuseoModerno, sans-serif"
+        font-size="36"
+        font-weight="800">K</text>
+
+  <text x="35.6" y="62.7"
+        fill="#f3f3f3"
+        font-family="MuseoModerno, sans-serif"
+        font-size="37"
+        font-weight="800"
+        letter-spacing="0">Y</text>
+
+  <!-- TOP vertical stripe -->
+  <rect x="16.85" y="0"
+        width="7" height="38"
+        fill="#ffcc02"/>
+
+</svg>
