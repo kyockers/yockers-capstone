@@ -1,17 +1,19 @@
+<!-- Github repo: https://github.com/kyockers/yockers-capstone
+Live link: https://kyockers.github.io/yockers-capstone/contact -->
+
 <!DOCTYPE html>
 <html lang="en">
-<!-- 
-The <!DOCTYPE html> declaration identifies the document as HTML5.
-The <html lang="en"> element identifies English as the page language.
-The <head> element contains information used by the browser.
-This section sets character encoding, sets display and device width, adds a page title, and links to 
-the external Google fonts and CSS stylesheet.
-<link rel="preconnect"> starts connections to the Google Fonts servers early.
-<link href="..." rel="stylesheet"> loads the selected Google Fonts.
-<meta charset="UTF-8"> sets character encoding for the page.
-<meta name="viewport" content="width=device-width, initial-scale=1.0"> sets device width for media queries.
-<title>...</title> adds page title content.
-<link rel="stylesheet" href="css/style.css"> links to the external CSS stylesheet.
+<!-- This section sets character encoding, sets display and device width, adds a page title, and loads the external Google fonts and 
+CSS stylesheet.
+<!DOCTYPE html>               Identifies the document as HTML
+<html lang="en">              Identifies English as the page language
+<head>...</head>              Contains information used by the browser
+<meta charset="UTF-8">        Sets character encoding (UTF-8) for the page
+<meta name...>                Sets device width for media queries
+<title>...</title>            Adds the page title
+<link rel="preconnect"...>    Pre-connects to Google Fonts servers
+<link href...>                Loads the selected Google Fonts
+<link rel="stylesheet" href="css/style.css"> Loads the CSS stylesheet (style.css)
 -->
 <head>
   <meta charset="UTF-8">
@@ -28,151 +30,149 @@ the external Google fonts and CSS stylesheet.
   <link rel="stylesheet" href="css/style.css">
 </head>
 
-<!-- 
-The <body> element contains the webpage's visible content, and is assigned the container class. 
--->
+<!--.................................................................................................................................-->
+
+<!-- This sections creates a container to hold the page's visible, content and assigns it the container style class. -->
 <body class="container">
 
-<!-- HEADER -->
-<!--
-The <header> element contains the site's logo and navigation controls.
-The <div> element groups the logo, menu button, and navigation links.
-The <a> element makes the SVG logo a back-to-top link.
-The <svg> element draws the circular logo and its KY lettering.
-This section creates the site header and logo link.
-<header class="site-header">    Assigns the "site-header" class to the header.
-<div class="header-inner">      Assigns the "header-inner" class to the grouping container.
-<a href="#top" aria-label="Back to top">  Links to the element with id "top" and gives the icon-only link an accessible name.
-<svg viewBox="0 0 50 50" width="48" height="48">  Sets the SVG drawing area and size
-aria-hidden="true"              Hides the drawing from screen readers
-<circle ...>                    Makes the green circular background
-<text ...>                      Draws the white KY letters inside the circle
--->
+<!--  HEADER  -->
+  <!-- This section creates a container to hold the page's header, and loads the brand icon. A "back-to-top" link and accessibility 
+  features are added to the logo.
+  <header>...</header>          Creates the header container
+  class="..."                   Assigns a style class
+  <div>...</div>                Holds the brand logo and site navigation 
+  <a href="top">...</a>         Adss a back-to-top link to the logo 
+  aria-label="..."              Gives the image-only link an accessible name
+  <img src="...">               Loads the logo
+  alt="..."                     Creates a description of the logo for screen readers -->
   <header class="site-header">
     <div class="header-inner">
-      <a href="#top" aria-label="Back to top">
-        <svg viewBox="0 0 50 50" width="48" height="48" aria-hidden="true">
-          <circle cx="25" cy="25" r="24" fill="#669900" />
-          <text x="12" y="32" fill="#ffffff" font-family="MuseoModerno, system-ui, sans-serif" font-size="20" font-weight="700">KY</text>
-      </svg>
-  </a>
+      <a href="#top" class="brand" aria-label="Back to top">
+        <img src="img/brand-logo.svg" alt="KY monogram logo in white and bright yellow, surrounded by a wide, rounded purple border" class="brand-logo">
+      </a>
 
-<!-- NAVIGATION -->
-<!--
-The <button> element controls the mobile navigation menu.
-The three <span> elements make uo the hamburger icon's bars.
-The <nav> element contains links to the site's five pages.
-The <ul> element groups the navigation links into a list.
-Each <li> element contains a navigation link.
-This section creates the hamburger button and the navigation links.
-<button type="button" class="menu-toggle">...</button>  Creates a button and assigns it the class menu-toggle
-aria-expanded="false"          Sets the inital state of the maobile nav menu to closed
-aria-controls="primary-nav"    Identifies the navigation element controlled by the button
-aria-label="Open menu"         Gives the hamburger button a screen-reader accessible name
-<span class="bar">             Creates three lines to make up the hambuger
-<nav...></nav>                 Creates and labels the navigation menu for scrren readers
-<ul class="navlinks">          Assigns the "navlinks" class to the navigation links
-<a href="...">                 Links to another page in the site
--->
-      <!-- begin hamburger menu button -->
+<!--  HAMBURGER BUTTON  -->
+      <!-- This section creates the hamburger button that controls the mobile navigation drawer, and adds the button's accessibilty features.
+      <button>...</button>          Creates the button's container
+      type="button"                 Identifies it as a button
+      class="..."                   Assigns a style class 
+      aria-expanded="false"         Sets the initial state of the mobile nav menu to closed
+      aria-controls="primary-nav"   Identifies the navigation element controlled by the button
+      aria-label="Open menu"        Gives the hamburger button a screen-reader accessible name
+      <span>...</span>              Creates one of the hamburger's lines -->
+
       <button type="button" class="menu-toggle" aria-expanded="false" aria-controls="primary-nav"
         aria-label="Open menu">
         <span class="bar"></span><span class="bar"></span><span class="bar"></span>
-      </button>
-      <!-- end hamburger menu button-->
+      </button> 
 
-      <!-- begin navigation menu -->
+<!--  PRIMARY NAVIGATION  -->
+      <!-- This section creates a container for the sites's primary navigation,and adds a link for each of the site's five pages.
+      <nav>...</nav>          Contains the site's primary navigation
+      class="..."             Assigns a style class
+      <ul>...</ul>            Groups the navigation links into a list
+      <li>...</li>            Holds a navigation link
+      id="primary-nav"        Assigns the ID "primary-nav"
+      aria-label="..."        Identifies the navigation for screen-readers
+      <a href="...">...</a>   Creates the link and adds link text -->
       <nav id="primary-nav" class="primary-nav" aria-label="primary navigation">
         <ul class="navlinks">
-          <!-- list items -->
-          <li><a href="index.html">home</a></li>
-          <li><a href="gallery.html">portfolio</a></li>
-          <li><a href="services.html">skills</a></li>
+          <li><a href="index.html">home</a></li>          
           <li><a href="about.html">about</a></li>
+          <li><a href="services.html">skills</a></li>
+          <li><a href="gallery.html">portfolio</a></li>
           <li><a href="contact.html">contact</a></li>
-          <!-- end list items -->
         </ul>
-      </nav>
-      <!-- end nav menu -->
-    </div>
+      </nav> 
+    </div> 
   </header>
 
-
-<!--  BACKDROP FOR MOBILE NAV  -->
-<!--
-The <div> element creates a hidden backdrop behind the mobile navigation drawer.
-<div class="nav-backdrop">...</div>   Creates the backgdrops container and assigns it the class nav-backdrop
-hidden                                Backdrop is hidden on page load 
--->
+<!--  BACKDROP  -->
+  <!-- This section creates a backdrop (used by script.js to close the navigation drawer). Backdrop is hidden on page load.
+  <div>...</div>        Creates the backdrop's container 
+  class="..."           Assigns a style class
+  hidden                Hides the backdrop -->
   <div class="nav-backdrop" hidden></div>
 
+<!--.................................................................................................................................-->
 
 <!--  MAIN  -->
-<!--
-The <main> element holds the homepage's primary content.
-<main>...</main>  Creates the container
-id="top"          Assigns it the ID top, used as the brand logo's back-to-top link target
-<h1>...</h1>      Adds a temporary page title, assigns it the filler-title class
--->
-    <main id="top">
-        <h1 class="filler-title">Contact</h1>
-    </main>
+  <!-- This section creates a container hold the page's primary content. The ID identifies the container as the "back-to-top" link destination.
+  <main>...</main>    Creates the main container
+  id="top"            Assigns the ID "top" -->
+  <main id="top">
 
+<!-- HERO -->
+    <!-- This section creates containers to hold the page's hero section, headline, and tagline, and adds the headline and tagline.
+    <section>...</section>    Creates the hero container
+    class="..."               Assigns a style class
+    <h1>...</h1>              Adds the page headline
+    <p>...</p>                Adds the tagline -->
+    <section class="hero-short">
+      <h1>contact</h1>
+      <p class="tagline">A delighful and poignant (but menacing) tagline.</p>
+    </section>
 
+<!--.................................................................................................................................-->
+ 
 <!--  FOOTER  -->
-<!--
-The <footer> element contains the contact email, social media links, and copyright notice.
-The first <div> element groups the email link and social media list.
-The second <div> element contains the copyright paragraph.
-The <ul> element groups the social media links.
-Each <li> element contains a social media link.
-The first <a> element links to my persoanl email address. 
-The three additional <a> elements link to my external social media profiles.
-Each <img> element contains a social media logo.
-This section creates the footer contact area and copyright information.
-<footer>...</footer>        Creates the footer and assigns it the nav ID footer
-<div class="...">...</div>  Creates a container and assigns it a style class
-<a href="mailto:"...">      Opens email application and fills send to address
-<ul>...</ul>                Creates a list of the social media links and assigns it the social-list class
-target="_blank"             Opens link in a new tab
-rel="..."                   Prevents the new page from accessing the this page
-aria-label="..."            Gives the link a screen-reader accessible name
-<img>...</img>              Loads a social media logo, assigns it the footer-icon class, and adds descriptive text
-<p>&copy;...</p>            Adds copyright, date, and author name
--->
+  <!-- This section creates the footer container and adds the semantic email link.
+  <footer>...</footer>        Contains the footer section
+  id="footer"                 Assigns it the ID "footer" 
+  <div>...</div>              Groups the email link and social media list
+  class="..."                 Assigns a style class
+  <a href="...">...</a>       Adds a link 
+  mailto:"..."                Opens the user's email application and fills in the send-to field -->
   <footer id="footer">
     <div class="footer-contact">
       <a href="mailto:kim.yockers@gmail.com" class="footer-email">kim.yockers@gmail.com</a>
+
+      <!-- This section adds the social media links.
+      <ul>...</ul>                Creates a list to hild the social media links
+      class="..."                 Assigns a style class
+      <li>...</li>                Adds a link's container to the list 
+      <a href="...">...</a>       Adds the link 
+      target="_blank"             Opens the link in a new tab
+      rel="noopener noreferrer"   Prevents the new page from accessing this page
+      aria-label="..."            Gives the link a screen-reader accessible name
+      <img src="...">...</img>    Loads the link's icon 
+      alt="..."                   Adds descriptive text to the icon --> 
       <ul class="social-list">
-        <li>
-          <a href="https://github.com/kyockers" target="_blank" rel="noopener noreferrer" aria-label="GitHub profile">
-            <img src="img/gh-logo.svg" class="footer-icon" alt="GitHub logo">
-          </a>
-        </li>
         <li>
           <a href="https://www.linkedin.com/in/kyockers/" target="_blank" rel="noopener noreferrer"
             aria-label="LinkedIn profile">
-            <img src="img/li-logo.png" class="footer-icon" alt="LinkedIn logo">
+            <img src="img/linkedin-logo.svg" class="footer-icon" alt="LinkedIn logo">
+          </a>
+        </li>        
+        <li>
+          <a href="https://github.com/kyockers" target="_blank" rel="noopener noreferrer" aria-label="GitHub profile">
+            <img src="img/github-logo.svg" class="footer-icon" alt="GitHub logo">
           </a>
         </li>
         <li>
           <a href="https://www.instagram.com/princess.death.goddess/" target="_blank" rel="noopener noreferrer"
             aria-label="Instagram profile">
-            <img src="img/ig-logo.svg" class="footer-icon" alt="Instagram logo">
+            <img src="img/instagram-logo.svg" class="footer-icon" alt="Instagram logo">
           </a>
         </li>
       </ul>
     </div>
+    <!-- This section adds copyright information.
+    <div>...</div>      Holds the copyright 
+    class="..."         Assigns a style class
+    <p>&copy;...</p>    Adds copyright symbol (&copy;), date, and author name-->    
     <div class="footer-boilerplate">
       <p>&copy;2026 Kimberley Yockers</p>
     </div>
   </footer>
 
+<!--.................................................................................................................................-->
+
 <!--  JAVASCRIPT  -->
-<!--
-The <script> element loads the external JavaScript file that controls the hamburger menu and backdrop.
-<script>...</script>  Loads and executes the external script (js/script.js)
--->
+  <!--This section loads and executes the javascript that controls the mobile nav drawer, the hamburger button, 
+  and the hidden backdrop.
+  <script>...</script>  Loads and executes the script (js/script.js) -->
   <script src="js/script.js"></script>
+  
 </body>
 </html>

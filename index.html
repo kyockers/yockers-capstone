@@ -3,8 +3,7 @@ Live link: https://kyockers.github.io/yockers-capstone/ -->
 
 <!DOCTYPE html>
 <html lang="en">
-<!-- 
-The <!DOCTYPE html> declaration identifies the document as HTML5.
+<!-- The <!DOCTYPE html> declaration identifies the document as HTML5.
 The <html lang="en"> element identifies English as the page language.
 The <head> element contains information used by the browser.
 This section sets character encoding, sets display and device width, adds a page title, and links to 
@@ -14,8 +13,7 @@ the external Google fonts and CSS stylesheet.
 <meta charset="UTF-8"> sets character encoding for the page.
 <meta name="viewport" content="width=device-width, initial-scale=1.0"> sets device width for media queries.
 <title>...</title> adds page title content.
-<link rel="stylesheet" href="css/style.css"> links to the external CSS stylesheet.
--->
+<link rel="stylesheet" href="css/style.css"> links to the external CSS stylesheet. -->
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -31,32 +29,33 @@ the external Google fonts and CSS stylesheet.
   <link rel="stylesheet" href="css/style.css">
 </head>
 
-<!-- The <body> element contains the webpage's visible content, and is assigned the container class. -->
+<!-- This sections creates a container to hold the page's visible, content and assigns it the container style class. -->
 <body class="container">
 
-<!-- HEADER -->
-<!--
+
+<!--..HEADER...........................................................................-->
+<!-- 
 The <header> element contains the site's logo and navigation controls.
 The <div> element groups the logo, menu button, and navigation links.
 The <a> element makes the SVG logo a back-to-top link.
 This section creates the site header and logo link.
 <header>...</header>          Creates the header container
-class="brand"                 Assigns a style class to the element
+class="..."                   Assigns a style class to the container
 <div>...</div>                Creates a container to hold the navigation
-<a href="#top"                Assigns a navigation ID to the element
+<a href="#top"                Assigns the navigation ID #top to the element
 aria-label="Back to top">     Gives the icon-only link an accessible name
-<img src="...">               Loads the handmade .svg logo
-alt="..."                     Description of the image for screen readers
--->
+<img src="...">               Loads the brand logo
+alt="..."                     Creates description of the brand logo for screen readers -->
   <header class="site-header">
     <div class="header-inner">
       <a href="#top" class="brand" aria-label="Back to top">
-        <img src="img/logo.svg" alt="KY monogram logo in white and bright yellow, surrounded by a wide, rounded purple border" class="brand-logo">
+        <img src="img/brand-logo.svg" alt="KY monogram logo in white and bright yellow, surrounded by a wide, rounded purple border" class="brand-logo">
       </a>
 
-  
-<!-- NAVIGATION -->
-<!--
+
+
+<!--..NAVIGATION..........................................................................................-->
+<!-- 
 The <button> element controls the mobile navigation menu.
 The three <span> elements make uo the hamburger icon's bars.
 The <nav> element contains links to the site's five pages.
@@ -70,15 +69,16 @@ aria-label="Open menu"         Gives the hamburger button a screen-reader access
 <span class="bar">             Creates three lines to make up the hambuger
 <nav...></nav>                 Creates and labels the navigation menu for scrren readers
 <ul class="navlinks">          Assigns the "navlinks" class to the navigation links
-<a href="...">                 Links to another page in the site
+<a href="...">                 Links to another page in the site 
 -->
-<!-- Hamburger Button -->
+
+<!--..HAMBURGER BUTTON........................................................................-->
       <button type="button" class="menu-toggle" aria-expanded="false" aria-controls="primary-nav"
         aria-label="Open menu">
         <span class="bar"></span><span class="bar"></span><span class="bar"></span>
-      </button> <!-- /hamburger button-->
+      </button> 
 
-<!-- Primary Nav Menu -->
+<!--..PRIMARY NAV............................................................-->
       <nav id="primary-nav" class="primary-nav" aria-label="primary navigation">
         <ul class="navlinks">
           <li><a href="index.html">home</a></li>          
@@ -91,22 +91,24 @@ aria-label="Open menu"         Gives the hamburger button a screen-reader access
     </div> <!-- /header-inner -->
   </header>
 
-<!--  BACKDROP FOR MOBILE NAV  -->
-<!-- The <div> element creates a hidden backdrop behind the mobile navigation drawer.
-<div class="nav-backdrop">...</div>   Creates the backgdrops container and assigns it the class nav-backdrop
-hidden                                Backdrop is hidden on page load -->
+<!--..BACKDROP.......................................................................-->
+<!-- 
+The <div> element creates a hidden backdrop behind the mobile navigation drawer.
+<div>...</div>    Creates the backdrop's container and assigns it the class nav-backdrop
+hidden            Backdrop is hidden on page load -->
   <div class="nav-backdrop" hidden></div>
 
 
 
-<!--  MAIN  -->
-<!-- The <main> element holds the homepage's primary content.
+<!--..MAIN.....................................................................-->
+<!-- 
+The <main> element holds the homepage's primary content.
 <main>...</main>  Creates the container
-id="top"          Assigns it the ID top, used as the brand logo's back-to-top link target -->
+id="top"          Assigns it the ID top, used as the page's back-to-top target -->
   <main id="top">
 
-<!--  HERO SECTION  -->
-<!--
+<!--..HERO..............................................................................-->
+<!-- 
 The <section> element contains the homepage's hero content.
 The <h1> element contains the main headline.
 The <span> elements group text for styleing.
@@ -115,30 +117,31 @@ The <a> element contains the primary CTA link.
 This section creates the hero headline, tagline, and portfolio link.
 <section class="hero">  Creates the hero section's container and assigns it the hero class
 <span class="...">      Groups text segments for styling
-<p class="tagline">     Creates the hero tagline and assigns the tagline class
--->
+<p class="tagline">     Creates the hero tagline and assigns the tagline class -->
     <section class="hero">
-      <h1>code<span class="hero-teal">with</span>imagination<br><br>
-        <span class="hero-bold-green">design</span><span class="hero-green">with</span><span
-          class="hero-bold-green">intention</span>
+      <h1>code
+        <span class="hero-teal">with</span>
+        imagination<br><br>
+        <span class="hero-bold-green">design</span>
+        <span class="hero-green">with</span>
+        <span class="hero-bold-green">intention</span>
       </h1>
       <p class="tagline">graphic design and web development for the modern age.</p>
 
-
-<!--  PRIMARY CTA (portfolio)  -->
-<!-- This section creates the primary CTA button.
-<a href="gallery.html">...</a>    Creates a link to the portfolio page
-class="primary-cta"               Assigns it the primary-cta class
--->
+<!--..PRIMARY CTA..................................................-->
+<!-- 
+This section creates the primary CTA button.
+<a>...</a>            Creates a link to the portfolio page
+class="primary-cta"   Assigns it the primary-cta class -->
       <div class="hero-btn">
-        <a href="gallery.html" class="primary-cta">contact<br>me!</a>
+        <a href="gallery.html" class="primary-cta">view<br>portfolio</a>
       </div>
   </main>
     </section>
 
-
-<!--  FEATURE SECTION  -->
-<!--
+ 
+<!--..FEATURE SECTION........................................................................................-->
+<!-- 
 The <section> element contains the featured skills gallery.
 The <div> element groups the three featured skills cards.
 Each <article> element contains a card.
@@ -151,24 +154,23 @@ This section creates three featured skill cards (Web Development, Graphic Design
 <div>...</div>                Creates the feature gallery container and assigns it the feature-gallery class
 <article>...</article>        Creates three featured skills cards, assigns the feature-card class to each card
 <img src="...>                Loads a png icon, assigns its styling class, and gives it descritpive text
-<a href="gallery.html#...">   Links to the relevant section of the portfolio page
--->
+<a href="gallery.html#...">   Links to the relevant section of the portfolio page -->
     <section id="features" class="feature-section">
       <div class="feature-gallery">
         <article class="feature-card">
-          <img src="img/web-icon.png" class="feature-icon" alt="teal cartoon web browser with fake code on the screen">
+          <img src="img/web-icon.svg" class="feature-icon" alt="teal cartoon web browser with fake code on the screen">
           <h3>Web Development</h3>
           <p>HTML, CSS, SQL, Python, &amp; AI Workflows</p>
           <a href="gallery.html#web">view websites</a>
         </article>
         <article class="feature-card">
-          <img src="img/design-icon.png" class="feature-icon" alt="teal cartoon monitor with a bright green ruler pencil on its screen">
+          <img src="img/design-icon.svg" class="feature-icon" alt="teal cartoon monitor with a bright green ruler pencil on its screen">
           <h3>Graphic Design</h3>
           <p>Adobe CS, Keynote, PowerPoint, Canva, &amp; ArcGIS</p>
           <a href="gallery.html#design">view design</a>
         </article>
         <article class="feature-card">
-          <img src="img/art-icon.png" class="feature-icon" alt="teal cartooon paint tube squeezing out bright green paint">
+          <img src="img/art-icon.svg" class="feature-icon" alt="teal cartooon paint tube squeezing out bright green paint">
           <h3>Visual Art</h3>
           <p>Illustration, Watercolor, &amp; Mixed Media</p>
           <a href="gallery.html#art">view artwork</a>
@@ -176,21 +178,20 @@ This section creates three featured skill cards (Web Development, Graphic Design
       </div>
     </section>
 
-
-<!--  SECONDARY CTA (contact)  -->
+<!--..SECONDARY CTA................................................................-->
 <!-- 
 The <div> element contains the secondary CTA link.
 The <a> element links visitors to the contact page.
 <div>...</div>      Creates the button's container and assigns it the cta-button class
-<a href="...></a>   Creates the contact page link, assigns it the secondary-cta class
--->
+<a href="...></a>   Creates the contact page link, assigns it the secondary-cta class -->
     <div class="secondary-cta-button">
       <a href="contact.html" class="secondary-cta-link">contact<br>me!</a>
     </div>
   </main>
 
 
-<!--  FOOTER  -->
+
+<!--..FOOTER....................................................................................................-->
 <!--
 The <footer> element contains the contact email, social media links, and copyright notice.
 The first <div> element groups the email link and social media list.
@@ -215,21 +216,22 @@ aria-label="..."            Gives the link a screen-reader accessible name
     <div class="footer-contact">
       <a href="mailto:kim.yockers@gmail.com" class="footer-email">kim.yockers@gmail.com</a>
       <ul class="social-list">
-        <li>
-          <a href="https://github.com/kyockers" target="_blank" rel="noopener noreferrer" aria-label="GitHub profile">
-            <img src="img/gh-logo.svg" class="footer-icon" alt="GitHub logo">
-          </a>
-        </li>
+
         <li>
           <a href="https://www.linkedin.com/in/kyockers/" target="_blank" rel="noopener noreferrer"
             aria-label="LinkedIn profile">
-            <img src="img/li-logo.png" class="footer-icon" alt="LinkedIn logo">
+            <img src="img/linkedin-logo.svg" class="footer-icon" alt="LinkedIn logo">
+          </a>
+        </li>        
+        <li>
+          <a href="https://github.com/kyockers" target="_blank" rel="noopener noreferrer" aria-label="GitHub profile">
+            <img src="img/github-logo.svg" class="footer-icon" alt="GitHub logo">
           </a>
         </li>
         <li>
           <a href="https://www.instagram.com/princess.death.goddess/" target="_blank" rel="noopener noreferrer"
             aria-label="Instagram profile">
-            <img src="img/ig-logo.svg" class="footer-icon" alt="Instagram logo">
+            <img src="img/instagram-logo.svg" class="footer-icon" alt="Instagram logo">
           </a>
         </li>
       </ul>
@@ -239,11 +241,11 @@ aria-label="..."            Gives the link a screen-reader accessible name
     </div>
   </footer>
 
-<!--  JAVASCRIPT  -->
+<!--..JAVASCRIPT....................................................................................-->
 <!--
-The <script> element loads the external JavaScript file that controls the hamburger menu and backdrop.
-<script>...</script>  Loads and executes the external script (js/script.js)
--->
+The <script> element loads the external javascript file that controls the mobile nav drawer, the hamburger button, 
+and the hidden backdrop.
+<script>...</script>  Loads and executes the script (js/script.js) -->
   <script src="js/script.js"></script>
 </body>
 </html>
