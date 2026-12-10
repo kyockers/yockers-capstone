@@ -32,7 +32,7 @@
 /* The universal selector and its pseudo-element selectors apply border-box sizing so declared widths and heights include padding and 
 borders. */
 *, *::before, *::after {
-  box-sizing: border-box;    /* padding and border do not add to container dimensions */
+  box-sizing: border-box;         /* padding and border do not add to container dimensions */
   /*border: 1px solid fuchsia;    -- debug style */
 }
 
@@ -97,13 +97,26 @@ p {
   font-family: var(--font-basic);         /* rounded sans-serif stack */
   font-size: clamp(14px, 1.4vw, 18px);    /* responsive text sizing */
   font-weight: 500;                       /* medium text */
-  line-height: 1.8;                       /* more space between lines */
+  line-height: 1.8;                       /* wider line spacing */
 }
 
 /* This selector ruleset styles an image. Image proportionally fills container. */
 img {
   max-width: 100%;    /* limits image width to its container */
   height: auto;       /* height changes with width */
+}
+
+/* This selector ruleset styles the contact address. Text is medium-weight, dark grey, rounded sans-serif font, with tight line spacing. 
+Text is left-aligned and has space above. Text sizing is responsive. */
+address {
+  color: var(--night);                    /* dark grey text */
+  font-family: var(--font-basic);         /* rounded sans-serif stack */
+  font-size: clamp(14px, 1.4vw, 18px);    /* responsive text sizing */
+  font-weight: 500;                       /* medium text */
+  line-height: 1.2;                       /* tight line spacing */
+  text-align: left;                       /* left-aligns text */
+  font-style: normal;                     /* no italics */
+  padding-top: 10px;                      /* space above text */
 }
 
 /* This class selector ruleset styles a container. The container is horizontally centered with no vertical margins. */
@@ -300,10 +313,11 @@ font weight. */
 .tagline {
   color: var(--night);                    /* dark grey text */
   font-family: var(--font-extra);         /* monospace sans-serif */
-  font-size: clamp(10px, 2.4vw, 16px);    /* responsive text sizing */
+  font-size: clamp(12px, 2.4vw, 16px);    /* responsive text sizing */
   font-weight: 500;                       /* medium-weight text */
   font-style: normal;                     /* no italics */
   text-align: center;                     /* horizontally centered text */
+  margin: 0 10px;                         /* 10px horizontal margins */
 }
 
 
@@ -340,8 +354,8 @@ and no underline. */
 square top-left corner. */
 .hero-btn a {
   border-radius: 0 16px 16px 16px;      /* rounds all corners except top left */
-  background-color: var(--sunset);      /* yellow background */
-  color: var(--fog);                    /* purple text */
+  background-color: var(--sunset);      /* purple background */
+  color: var(--fog);                    /* off-white text */
 }
 
 /* This descendant selector pseudoclass ruleset styles the primary CTA link's hover state. On mouse hover, link background turns
@@ -442,7 +456,7 @@ responsive padding, and a max width of 350px. Card contents are vertically cente
   width: 100%;                        /* card fills column width */
   border-radius: 20px;                /* rounded corners */
   overflow: hidden;                   /* content is clipped to container */
-  background-color: var(--snowflake);     /* white background */
+  background-color: var(--snowflake);           /* white background */
   box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);   /* small drop shadow */
   padding: clamp(18px, 2vw, 40px);    /* fluid padding around card content */
   text-align: center;                 /* horizontally centered text */
@@ -509,8 +523,8 @@ and the underline is removed. */
   padding: 40px;            /* space around biography content */  
 }
 
-/* This class selectorstyles the biography. Content is arranged in two columns with a 1:2 width ratio and even spacing. The grid is 
-centered, has a maximum width of 1100px, and removes default list spacing and bullets. */
+/* This class selectorstyles the biography. Content is arranged in two columns with a 1:2 ratio and even spacing. The grid is 
+centered, has a maximum width of 1100px, and removes default list styling. */
 .bio-grid {
   display: grid;                    /* arranges biography content in a grid */
   grid-template-columns: 1fr 2fr;   /* two columns, second column is twice as wide as the first */
@@ -537,7 +551,7 @@ Header text is white and centered, with generous padding. */
   color: var(--snowflake);              /* white text */
   font-size: clamp(20px, 4vw, 22px);    /* responsive text sizing */
   padding: 40px 10px;                   /* padding on all sides */
-  margin: 20px auto;                    /* 20px vertical margins; horizontally centered */
+  margin: 20px auto;                    /* 20px vertical margins */
   text-align: center;                   /* horizontally centered text */
   border-radius: 24px 24px 24px 0;      /* rounded corners, bottom-left corner square */
 }
@@ -545,7 +559,7 @@ Header text is white and centered, with generous padding. */
 /* Thisdescendant selector styles the biography paragraph text. Text is small, justified, with space on the right. */
 .biography p {
   text-align: justify;      /* text is justified */
-  font-size: 13px;          /* text size is 13px */
+  font-size: 13px;          /* 13px text size */
   padding-right: 20px;      /* space on the right */
 }
 
@@ -796,29 +810,28 @@ alternate       Animation runs forward on odd iterations, runs in reverse on eve
 /*++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++*/
 
 /* -------------------------- */
-/*      PORTFOLIO SECTION     */
+/*       PORTFOLIO PAGE       */
 /*       (Auto-fit Grid)      */
 /* -------------------------- */
 
-/* This class selector styles the gallery section's container. The section has a purple background that
-spans the full width of the window, generous vertical padding, and is horizontally centered. */
+/* This class selector styles the gallery section's container. The gallery has a purple background and spans the full width of the 
+window. Gallery has generous vertical padding, and is horizontally centered. */
 .portfolio-gallery {
-  margin: 0 auto;                       /* horizontally centered */
-  padding: 40px 0;                      /* wide padding on top and bottom */  
-  background-color: var(--fog);      /* purple background */
+  margin: 0 auto;                 /* horizontally centered */
+  padding: 40px 0;                /* wide padding on top and bottom */  
+  background-color: var(--fog);   /* off-white background */
 }
 
-/* This class selector styles the gallery's grid layout. Feature cards are arranged in a responsive 
-CSS Grid, in columns that resize to fit the window, and that has a maximum width of 1100px. Gallery elements are evenly spaced 
-and centered in their columns.  */
+/* This class selector styles the gallery's responsive grid. The grid has a max width of 1100px. Gallery cards are centered and 
+evenly spaced in columns that resize to fit the window. */
 .gallery-grid {
-  max-width: 1100px;        /* maximum width is 1100px */ /* prevents gallery from getting too wide on desktop */
-  display: grid;            /* formats cards in a grid */
+  max-width: 1100px;            /* maximum width is 1100px */ /* prevents gallery from getting too wide on desktop */
+  display: grid;                /* formats cards in a grid */
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));  /* as many columns as fit, columns can shrink below 300px on narrow screens */
-  justify-items: center;    /* centers cards horizontally in the grid */
+  justify-items: center;        /* centers cards horizontally in the grid */
   gap: clamp(15px, 3vw, 40px);  /* responsive spacing between cards */  
-  padding: 0 40px;          /* space around sides of gallery content */  
-  margin: 0 auto;           /* horizontally centered */
+  padding: 0 40px;              /* space around sides of gallery content */  
+  margin: 0 auto;               /* horizontally centered */
 }
 
 /* This descendent selector styles a gallery title. Text is large, bold, off-white, centered, with tight line spacing. 
@@ -834,17 +847,20 @@ Font is retro, rounded, geometric, sans-serif. Text sizing is responsive. */
   margin: 0;    /* removes default margins */
 }
 
+/* This class selector styles the gallery's title cards. Each card is a flexbox with a purple background, rounded corners, 
+a subtle shadow, responsive padding. Cards have a 350px max width, and 300px minimum height. Card contents are vertically 
+centered. Text off-white and center-aligned. */
 .title-card {
   display: flex;                      /* flexbox container */
   flex-direction: column;             /* stacks card contents in a column */
   justify-content: center;            /* vertically centers content in the card */  
   width: 100%;                        /* card fills column width */
   max-width: 350px;                   /* maximum width is 350px */ /* prevents card from getting too wide on desktop */
-  min-height: 300px;
+  min-height: 300px;                  /* card is at least 300px tall */
   border-radius: 20px;                /* rounded corners */
   overflow: hidden;                   /* content is clipped to container */
-  color: var(--fog);
-  background-color: var(--sunset);     /* white background */
+  color: var(--fog);                  /* off-white text */
+  background-color: var(--sunset);    /* purple background */
   box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);   /* small drop shadow */
   padding: clamp(18px, 2vw, 40px);    /* fluid padding around card content */
   text-align: center;                 /* horizontally centered text */
@@ -885,12 +901,13 @@ a subtle shadow, responsive padding, and a max width of 350px. Card contents are
 /* This descendent selector styles the videos. The video fills the width of its container. */
 .video-card video {
   display: block;         /* video sits on its own line */
-  width: 100%;            /* video fills container height */
+  width: 100%;            /* video fills container width */
   height: auto;           /* video height adjusts with width */
 }
 
 /* This class selector styles the audio cards. Each card is a flexbox with a white background, rounded corners, 
-a subtle shadow, responsive padding, and a max width of 350px. Card contents are vertically centered and text is center-aligned. */
+a subtle shadow, responsive padding, and a max width of 350px. Card contents are vertically centered and text is 
+center-aligned. */
 .audio-card {
   display: flex;                      /* flexbox container */
   flex-direction: column;             /* stacks card contents in a column */
@@ -905,20 +922,20 @@ a subtle shadow, responsive padding, and a max width of 350px. Card contents are
   text-align: center;                 /* horizontally centered text */
 }
 
-/* This descendent selector styles the audio controls. Maximum width is 95% of card width. Top and bottom margins are added. */
+/* This descendent selector styles the audio controls. Controls are 95% of card width and have top and bottom margins. */
 audio {
   display: block;       /* audio controls sits on their own line */
-  max-width: 95%;       /* control with is 95% of card width */
-  margin: 20px auto;    /* sizable vertical margins */
+  max-width: 95%;       /* audio controls with is 95% of card width */
+  margin: 20px auto;    /* large vertical margins */
 }
 
 /* This class selector styles the gallery card images. Images fill card width and scale proportionally. */
 .gallery-image {
   display: block;         /* image sits on its own line */
   width: 100%;            /* image fills container width */
-  aspect-ratio: 1 / 1;    /* proportional scaling */
+  aspect-ratio: 1 / 1;    /* sets the image box to a square */
   object-fit: contain;    /* image fits to container */
-  height: auto;           /* icon height adjusts with container */ /* prevents image distortion */
+  height: auto;           /* image height adjusts with container */ /* prevents image distortion */
   max-width: 300px;       /* keeps image from getting too big on large displays */  
   margin: 0 auto;         /* horizontally centered */
 }
@@ -932,9 +949,8 @@ center-aligned. Text sizing is responsive. */
   margin: 0 auto;                       /* horizontally centered */
 }
 
-/* This descendant selector styles the gallery card links. Link text is dark grey, semi-bold, 
-monospace sans-serif font. Links sit on their own line and have three rounded corners, the top right corner is square. 
-Text sizing is responsive. */
+/* This descendant selector styles the gallery card links. Link text is dark grey, semi-bold, monospace sans-serif font. 
+Links sit on their own line and have three rounded corners, the top right corner is square. Text sizing is responsive. */
 .portfolio-gallery a {
   display: inline-block;                  /* link has its own line */
   margin: 5px auto;                       /* small vertical margins */  
@@ -945,11 +961,11 @@ Text sizing is responsive. */
   font-style: normal;                     /* no italics */
   padding: 10px 15px;                     /* vertical and horizontal space around link text */  
   border-radius: 13px 13px 13px 0;        /* rounded corners, bottom left corner square */
-  text-decoration: none;
+  text-decoration: none;                  /* no underline on links */
 }
 
-/* This pseudoclass styles a gallery link's hover state. On mouse hover, the link's background
-turns yellow and the underline is removed. */
+/* This pseudoclass styles a gallery link's hover state. On mouse hover, the link's background turns yellow and the 
+underline is removed. */
 .portfolio-gallery a:hover {
   background-color: var(--pacman);        /* yellow background */
   text-decoration: none;                  /* no underline on links */
@@ -980,7 +996,7 @@ figcaption {
   line-height: 1.4;       /* medium line spacing */ 
 }
 
-/* This ruleset styles the gallery text descriptions. Text is small. */
+/* This ruleset styles the gallery text descriptions. Text is small with slightly increased line height, and a top margin. */
 .small-text {
   display: flex;            /* flex display */
   flex-direction: column;   /* content stacks */
@@ -1008,12 +1024,217 @@ a top margin. */
 
 /*++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++*/
 /*++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++*/
+
+/* -------------------------- */
+/*        CONTACT PAGE        */
+/*           (Form)           */
+/* -------------------------- */
+
+/* This class selector styles the contact page's container. The section has a purple background that spans the full width of 
+the window, generous vertical padding, and is horizontally centered. */
+.contact-form {
+  margin: 0 auto;       /* horizontally centered */
+  padding: 40px;        /* padding on all sides */  
+  max-width: 1100px;    /* maximum width is 1100px */
+}
+
+/* This class selector formats the contact form. The form fields display in a grid with vertical space between fields. */
+.fs-form {
+  display: grid;      /* grid container */
+  row-gap: 1.5rem;    /* vertical spacing between form fields */
+}
+
+/* This class selector styles the form fields. The form fields display in a grid with vertical space between field elements. */
+.fs-field {
+  display: flex;            /* flexbox container */
+  flex-direction: column;   /* stacks contents vertically */
+  row-gap: 0.5rem;          /* vertical spacing between field elements */
+}
+
+/* This class selector styles a form field's label text. Label text is bold, fuchsia, retro sans-serif font with increased 
+line spacing */
+.fs-label {
+  color: var(--sunrise);            /* fuchsia text */
+  display: block;                   /* displays as a block */
+  font-family: var(--font-ultra);   /* retro sans-serif font */
+  font-weight: 800;                 /* bold text */
+  font-size: 1.3rem;                /* text size is 1.3rem */
+  line-height: 1.25rem;             /* increased line spacing */
+}
+
+/* This class selector styles the submit button's container. Button is aligned to the right of the window.  */
+.fs-button-group {
+  display: flex;                /* flexbox container */
+  justify-content: flex-end;    /* button is right-aligned */
+}
+
+/* This class selector styles the submit button. Button is purple with white, retro sans-serif text. Button cursor
+is a pointer.  */
+.fs-button {
+  background-color: var(--sunset);        /* purple background */
+  border-radius: 10px;                    /* rounded corners */
+  color: var(--snowflake);                /* white text */
+  font-family: var(--font-ultra);         /* retro, sans-serif font */
+  cursor: pointer;                        /* pointer cursor */
+  font-size: 1.125rem;                    /* text size is 1.125rem */
+  font-weight: 600;                       /* semi-bold text */
+  line-height: 1.5rem;                    /* line height is 1.5rem */
+  padding: 0.75rem 2rem;                  /* vertical and horizontal space around button text */
+}
+
+/* This pseudoclass styles the form button's hover state. On mouse hover, link background turns yellow, and text turns purple. */
+.fs-button:hover {
+  background-color: var(--pacman);        /* yellow background */
+  color: var(--sunset);                   /* purple text */
+}
+
+/* This class selector styles a form field's input box. Input box is white with three rounded corners, and thin, dark grey, inset 
+border, and space below. Text is dark grey, rounded sans-serif font with increased line spacing. */
+.fs-input {
+  appearance: none;                   /* removes default styles */
+  border-width: 0;                    /*  no border */
+  box-shadow: var(--night) 0 0 0 1px inset;   /* thin, dark grey, inset border */
+  color: var(--night);                /* dark grey text */
+  font-family: var(--font-basic);     /* rounded sans-serif font */
+  font-weight: 600;                   /* medium weight font */
+  font-size: 1rem;                    /* text size */
+  height: 3rem;                       /* input text height */
+  line-height: 1.5rem;                /* increased line height */
+  outline: none;                      /* removes outline */
+  padding-left: 1rem;                 /* space on the left */
+  padding-right: 1rem;                /* space on the right */
+  border-radius: 0 10px 10px 10px;    /* rounded corners, top-left corner square */
+  margin-bottom: 10px;                /* space below input field */
+}
+
+/* This class selector styles the message field's input text. Text is medium weight, dark grey, rouned sans-serif font with increased 
+line spacing */
+.fs-textarea {
+  appearance: none;                   /* removes default styles */
+  border-radius: 0 10px 10px 10px;    /* rounded corners, top-left corner square */
+  border-width: 0;                    /* no border width */
+  box-shadow: var(--night) 0 0 0 1px inset;   /* thin, dark grey, inset border */
+  color: var(--night);                /* dark grey text */
+  font-size: 1rem;                    /* text size */
+  font-family: var(--font-basic);     /* rounded sansserif font */
+  font-weight: 600;                   /* medium weight text */
+  line-height: 1.5rem;                /* line height is 1.5rem */
+  outline: none;                      /* removes outline */
+  padding: 0.5rem 0.75rem;            /* space around text */
+  resize: vertical;                   /* allows vertical resizing only */
+}
+
+/* This pseudoclass styles the form's focus state. Focused element has a  thin, dark grey, inset border */
+.fs-textarea:focus-visible {
+  box-shadow: var(--night) 0 0 0 1px inset;   /* thin, dark grey, inset border */
+}
+
+/*++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++*/
+
+/* This class selector formats the contact details grid. Grid has two columns, responsive grid spacing and horizontal padding, 
+large vertical margins, and a max width of 1100px. */
+.contact-details {
+  display: grid;                          /* grid container */
+  grid-template-columns: 3fr 2fr;         /* two columns, 3:2 ratio */
+  gap: 3vw;                               /* responsive spacing between grid items */
+  max-width: 1100px;                      /* maximum width is 1100px */
+  margin: 20px auto;                      /* large vertical margins */
+  padding: 20px clamp(15px, 4vw, 50px);   /* responsive horizontal padding */
+}
+
+/* This class selector formats a contact item. Items are center-aligned in a flex row with responsove spacing. */
+.contact-item {
+  display: flex;                  /* flexbox container */
+  flex-direction: row;            /* arranges contecnts in a row */
+  align-items: center;            /* vertically centers element */
+  margin: 0;                      /* removes margins */
+  gap: clamp(10px, 3vw, 40px);    /* responsive spacing between icon and text */
+  max-width: fit-content;         /* container fits content width */
+}
+
+/* This class selector styles a contact icon. Icons are 100px square with vertical margins. */
+.contact-icon {
+  width: 100px;           /* icon width */
+  height: 100px;          /* icon height */
+  object-fit: contain;    /* image sizes to fit container */
+  margin: 20px 0;         /* wide vertical margins */
+}
+
+/* This class selector styles the pointing hand image. Image max width is 90% of column width, height auto-adjusts with width. */
+.pointing-hand {
+  max-width: 90%;         /* max width is 90% of container width */
+  height: auto;           /* height changes with width */
+  object-fit: contain;    /* image sizes to fit container */
+  margin: 20px 0;         /* wide vertical margins */
+}
+
+/* This class selector formats the contact intro subhead. Subhead is arranged in a column, and text is top aligned. */
+.contact-text {
+  display: flex;              /* flexbox container */
+  flex-direction: column;     /* stacks contents vertically */
+  align-items: flex-start;    /* aligns content left */
+  gap: 4px;                   /* small space between items */
+}
+
+/* This descendent selector styles the contact intro headline. Headline is purple, aligned left, and has no margins or padding. */
+.contact-intro h2 {
+  color: var(--sunrise);    /* fuchsia text */
+  margin: 0;                /* removes margins */
+  padding: 0;               /* removes padding */
+  text-align: left;         /* left-aligns text */
+}
+
+/* This class selector formats the contact section's container. Section is displays as a block and has responsive horizontal margins. */
+.contact-info {
+  display: block;     /* displays as a block */
+  margin: 0 2vw;      /* responsive horizontal margins */
+}
+
+/* This section styles the contact item titles. Titles display on their own line. Title text is purple, left-aligned, and 
+and has no margins or padding. */
+.contact-info h3 {
+  display: block;         /* displays as a block */
+  color: var(--sunset);   /* purple text */
+  margin: 0;              /* removes margins */
+  padding: 0;             /* removes padding */
+  text-align: left;       /* left-aligns text */
+}
+
+/* This section styles the contact links. Link is left aligned, medium-weight, dark grey, rounded sans-serif font,
+with small top padding. */
+.contact-info a {
+  color: var(--night);                    /* dark grey text */
+  font-family: var(--font-basic);         /* rounded sans-serif stack */
+  font-size: clamp(14px, 1.4vw, 18px);    /* responsive text sizing */
+  font-weight: 600;                       /* semi-bold text */
+  line-height: 1.2;                       /* tight line spacing */
+  text-align: left;                       /* left-aligns text */
+  font-style: normal;                     /* no italics */
+  padding-top: 5px;                       /* space above link text */
+}
+
+/* This pseudoclass styles a contact info link's hover state. On Mouse hover, link background turns yellow. */
+.contact-info a:hover {
+  background-color: var(--pacman);    /* yellow background */
+}
+
+/* This pseudoclass styles a contact info link's active state. During mouse click, link background turns white and text turns purple. */
+.contact-info a:active {
+  color: var(--sunset);                   /* fuschia text background */
+  background-color: var(--snowflake);     /* white background */
+
+}
+
+
+/*++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++*/
+/*++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++*/
+
+
 /* 
 ==================================
 ..........   FOOTER   ............
 ================================== 
 */
-
 /* This selector styles the footer's container. The footer has a fuchsia background, space above its contents, 
 and spans the full width of the window. */
 footer {
@@ -1041,7 +1262,7 @@ The link's container has three rounded corners, bottom left corner is square. */
   border-radius: 16px 16px 16px 0;    /* rounded corners, bottom left corner square */ /* not visible until hover state is active */
 }
 
-/* This pseudoclass styles a contact link's hover state. On Mouse hover. link background turns yellow,
+/* This pseudoclass styles a contact link's hover state. On mouse hover. link background turns yellow,
 and text turns purple. */
 .footer-contact a:hover {
   background-color: var(--pacman);    /* yellow background */
@@ -1086,7 +1307,6 @@ Links are evenly spaced in a row and horizontally centered. Default list styling
 no padding or margin. */
 .social-list li {
   display: flex;            /* flexbox container */
-  justify-items: center;    /* has no effect in a flex container */  
   margin: 0;                /* removes margins */  
   padding: 0;               /* removes padding */
 }
@@ -1109,7 +1329,6 @@ max width of 500px. Text is center aligned. */
 .footer-boilerplate {
   display: flex;                  /* flexbox container */
   flex-direction: column;         /* stacks contents in a column */
-  justify-self: center;           /* has no effect on a flex item */
   gap: 5px;                       /* small space between items */
   max-width: 500px;               /* maximum width is 500px */ /* keeps footer from getting too wide on desktop */
   text-align: center;             /* horizontally centered text */
@@ -1118,7 +1337,7 @@ max width of 500px. Text is center aligned. */
 /* This descendant selector styles boilerplate text in the footer. Text is off-white, centered, semi-bold,
 with tightened line spacing. Responsive text sizing. */
 .footer-boilerplate p {
-  color: var(--fog);                  /* off-white text */  
+  color: var(--fog);                    /* off-white text */  
   text-align: center;                   /* horizontally centered text */
   font-size: clamp(14px, 1vw, 16px);    /* responsive text sizing */
   line-height: 1.4;                     /* increases space between lines */
@@ -1256,8 +1475,8 @@ outside the button is clipped. */
 /*++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++*/
 
 
-  /* This class selector styles the biography grid. On narrow screens (up to 768px wide), the grid becomes one column wide 
-  and the gap between grid items is reduced. */
+  /* This class selector styles the biography grid. On narrow screens, the grid becomes one column wide and the spacing between 
+  grid items is reduced. */
   .bio-grid {
     grid-template-columns: 1fr;     /* grid has one column */
     gap: 10px;                      /* even spacing between items */
@@ -1267,9 +1486,48 @@ outside the button is clipped. */
   .biography p {
     padding-right: 0;               /* removes right padding */
   }
+
+/*++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++*/
+  
+  .contact-details {
+    grid-template-columns: 1fr;   /* grid has one column */
+    gap: 3vw;                     /* responsive spacing between grid items */
+    max-width: 95%;               /* maximum width is 95% of container width */
+    margin: 20px auto;            /* wide vertical margins */
+  }
+  
+  .contact-item {
+    display: flex;                  /* flexbox container */
+    flex-direction: row;            /* arranges the icon and text in a row */
+    align-items: center;            /* vertically centers icon and text */
+    margin: 0;                      /* removes margins */
+    gap: clamp(10px, 3vw, 40px);    /* responsive spacing between icon and text */
+    max-width: 100%;                /* maximum width is 100% of container width */
+  }
+
+  .pointing-hand {
+    display: block;         /* displays as a block */
+    max-width: 90%;         /* maximum width is 90% of container width */
+    height: auto;           /* height adjusts with width */
+    object-fit: contain;    /* image fits to container */
+    margin: 20px 0;         /* wide vertical margins */
+    margin-inline: auto;    /* horizontally centers the image */
+  }
+
+  .contact-intro h2 {
+    text-align: center;   /* text is center-aligned */
+  }
+
+  .contact-text {
+    display: block;       /* displays as a block */
+    text-align: center;   /* text is center-aligned */
+  }
+
+  .contact-text h3 {
+    text-align: left;     /* text is left-alignedt */
+    justify-self: left;   /* text sits at left edge of its container */
+  }
 }
-
-
 
 
 /*++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++*/
