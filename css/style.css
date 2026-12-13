@@ -33,7 +33,7 @@
 borders. */
 *, *::before, *::after {
   box-sizing: border-box;         /* padding and border do not add to container dimensions */
-  /*border: 1px solid fuchsia;    -- debug style */
+  /*-- border: 1px solid fuchsia;    debug style */
 }
 
 /* This selector ruleset sets the default text color to dark grey and removes default margins. */
@@ -119,11 +119,16 @@ address {
   padding-top: 10px;                      /* space above text */
 }
 
-/* This class selector ruleset styles a container. The container is horizontally centered with no vertical margins. */
+/* This class selector ruleset styles a page's <body> container. The container is horizontally centered with no vertical margins. */
 .container {
   margin: 0 auto;   /* horizontally centered */
 }
 
+/* This class selector ruleset separately styles the Skills page's <body> container to avoid Tailwind naming conflict. The container is 
+horizontally centered with no vertical margins. */
+.page-container {
+  margin: 0 auto;   /* horizontally centered */
+}
 
 /*++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++*/
 /*++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++*/
@@ -489,7 +494,7 @@ Links sit on their own line and have three rounded corners, the top right corner
   margin: 5px auto;                       /* small vertical margins */  
   color: var(--night);                    /* dark grey text */
   font-family: var(--font-extra);         /* monospace sans-serif */
-  font-size: clamp(12px, 2.5vw, 16px);    /* responsive text sizing */
+  font-size: clamp(14px, 2.5vw, 16px);    /* responsive text sizing */
   font-weight: 600;                       /* semi-bold text */
   font-style: normal;                     /* no italics */
   padding: 10px 15px;                     /* vertical and horizontal space around link text */  
@@ -684,7 +689,6 @@ Button spacing and rounded corners are removed. Text sizing is responsive. */
 
 
 /*++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++*/
-
 /*                    */
 /*    PAC MAN ICON    */
 /*....................*/
@@ -735,8 +739,7 @@ alternate       Animation runs forward on odd iterations, runs in reverse on eve
   animation: chomp-bottom 0.3s ease-in-out infinite alternate;    /* animates bottom chomp */ 
 }
 
-
-/*                        */
+/*........................*/
 /*    MUSIC-NOTES ICON    */
 /*........................*/
 
@@ -769,8 +772,7 @@ alternate       Animation runs forward on odd iterations, runs in reverse on eve
   animation: wiggle 0.1s ease-in-out 8 alternate;    /* wiggles back and forth 4 times (2 iterations = 1 wiggle) */
 }
 
-
-/*                 */
+/*..................*/
 /*    STAR ICON    */
 /*.................*/
 
@@ -1222,12 +1224,212 @@ with small top padding. */
 .contact-info a:active {
   color: var(--sunset);                   /* fuschia text background */
   background-color: var(--snowflake);     /* white background */
-
 }
 
 
 /*++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++*/
-/*++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++*/
+
+
+/* -------------------------- */
+/*       SERVICES PAGE         */
+/*         (Skills)           */
+/* -------------------------- */
+
+/* This class selector styles the feature section's container. The section has a purple background that spans the full width of the 
+window, generous vertical padding, and is horizontally centered. */
+.skills-section {
+  max-width: 100%;
+  margin: 80px auto;
+  padding: 35px 0;                      /* wide padding on top and bottom */  
+  background-color: var(--sunset);         /* off-white background */
+}
+
+/* This class selector styles the feature gallery's layout. Feature cards are arranged in a responsive CSS Grid, in columns that 
+resize to fit the window, and that has a maximum width of 1100px. Gallery elements are evenly spaced and centered in their columns.  */
+.skills-gallery {
+  max-width: 1100px;        /* maximum width is 1100px */ /* prevents gallery from getting too wide on desktop */
+  display: grid;            /* formats cards in a grid */
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); /* as many columns as fit, columns won't shrink below 300px on narrow screens */
+  justify-items: center;    /* centers cards horizontally in the grid */
+  gap: 30px;                /* even spacing between cards */
+  margin: 0 auto;           /* horizontally centered */
+  padding: 0 20px
+}
+
+/* This class selector styles the feature cards. Each card is a flexbox with a white background, rounded corners, a subtle shadow, 
+responsive padding, and a max width of 350px. Card contents are vertically centered and text is center-aligned. */
+.skill-card {
+  display: flex;                      /* flexbox container */
+  flex-direction: column;             /* stacks card contents in a column */
+  justify-content: center;            /* vertically centers content in the card */
+  max-width: 350px;                   /* maximum width is 350px */ /* prevents card from getting too wide on desktop */
+  width: 100%;                        /* card fills column width */
+  border-radius: 30px;                /* rounded corners */
+  border: 2px solid var(--pacman);    /* solid yellow border */
+  overflow: hidden;                   /* content is clipped to container */
+  background-color: var(--fog);       /* white background */
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);   /* small drop shadow */
+  padding: clamp(18px, 2vw, 40px);    /* fluid padding around card content */
+  text-align: center;                 /* horizontally centered text */
+  transition: transform 0.2s ease, box-shadow 0.2s ease;  /* smooth lift and shadow transitions */
+}
+
+/* This pseudoclass styles the skill card's hover state.
+On mouse hover, the card lifts slightly and its drop shadow
+becomes larger and darker. */
+.skill-card:hover {
+  transform: translateY(-5px);               /* moves card up 5px */
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);  /* larger, darker drop shadow */
+}
+
+
+.skill-card h3 {
+  color: var(--sunset);
+  margin: 10px auto;
+  font-weight: 600;
+}
+
+/* This class selector styles the feature card icons. The icons are small, centered on their own line, and scale proportionally 
+within their containers. */
+.skill-icon {
+  display: block;         /* icon sits on its own line */
+  object-fit: cover;      /* image fills the container, excess is cropped */
+  height: auto;           /* icon height adjusts with container */ /* prevents image distortion */
+  max-width: 50px;        /* keeps icon small */  
+  padding-bottom: 3px;    /* space below icon */
+  margin: 0 auto;         /* horizontally centered */
+}
+
+/* This descendant selector styles the feature card description text. Text is small, dark grey, and  center-aligned. 
+Text sizing is responsive. */
+.skills-gallery p {
+  font-size: clamp(16px, 1vw, 18px);      /* responsive text sizing */
+  text-align: center;                       /* horizontally centered text */
+  color: var(--sunset);                  /* white text */  
+  margin: 0 auto;                           /* horizontally centered */
+  line-height: 1.5;
+}
+
+/* This descendant selector styles the feature card links. Link text is dark grey, semi-bold, monospace sans-serif font. 
+Links sit on their own line and have three rounded corners, the top right corner is square. Text sizing is responsive. */
+.skills-gallery a {
+  display: inline-block;                  /* link has its own line */
+  max-width: fit-content;
+  margin: 20px auto;                       /* small vertical margins */  
+  color: var(--pacman);                    /* dark grey text */
+  background-color: var(--sunset);
+  font-family: var(--font-ultra);         /* monospace sans-serif */
+  font-size: clamp(16px, 2.5vw, 18px);    /* responsive text sizing */
+  font-weight: 600;                       /* semi-bold text */
+  font-style: normal;                     /* no italics */
+  text-decoration: none;                  /* no underline on links */
+  padding: 10px 15px;                     /* vertical and horizontal space around link text */  
+  border-radius: 13px 13px 13px 0;        /* rounded corners, bottom left corner square */
+}
+
+/* This pseudoclass styles the feature card link's hover state. On mouse hover, the link's background turns fuchsia, text turns white, 
+and the underline is removed. */
+.skills-section a:hover {
+  background-color: var(--pacman);        /* yellow background */
+  border-radius: 0 13px 13px 13px;        /* rounded corners, bottom left corner square */
+  color: var(--sunset);                   /* purple text */
+  text-decoration: none;                  /* no underline on links */
+}
+
+/* This pseudoclass styles a link's active state. During mouse click, the link's background turns white and link text turns fuchsia. */
+.skills-section a:active {
+  color: var(--sunrise);                  /* fuchsia text */
+}
+
+
+
+/* This class selector arranges the CTA text and button
+in a centered flex row with responsive spacing. */
+.skills-cta {
+  display: flex;                   /* flexbox container */
+  flex-direction: row;             /* arranges items horizontally */
+  justify-content: center;         /* centers items horizontally */
+  align-items: center;             /* centers items vertically */
+  gap: clamp(20px, 5vw, 60px);      /* responsive spacing */
+  max-width: 1100px;                /* limits container width */
+  margin: 0 auto;                  /* horizontally centered */
+  padding: 40px 25px;              /* space around content */
+}
+
+/* This descendant selector styles the CTA heading. */
+.skills-cta h2 {
+  color: var(--sunset);
+  font-family: var(--font-basic);
+  font-weight: 600;
+  font-size: clamp(16px, 2vw, 22px);
+  line-height: 1.5;
+  text-align: left;
+  max-width: 35ch;
+  padding: 0;
+  margin: 0;
+}
+
+/* This descendant selector styles the CTA button. */
+.skills-cta-btn a {
+  display: inline-block;
+  background-color: var(--sunset);
+  color: var(--snowflake);
+  font-family: var(--font-ultra);
+  font-weight: 700;
+  font-size: clamp(18px, 2vw, 24px);
+  padding: 15px 30px;
+  border-radius: 0 16px 16px 16px;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+/* This pseudoclass styles the CTA button's hover state. */
+.skills-cta-btn a:hover {
+  background-color: var(--pacman);
+  color: var(--sunset);
+  border-radius: 16px 16px 16px 0;
+}
+
+/* This class selector ruleset styles the primaray CTA button. CTA is a flexbox with bold retro text, with padding on all sides, 
+and no underline. */
+.skills-cta {
+  display: flex;                        /* creates a flex container */
+  flex-direction: row;
+  gap: 25px;
+}
+
+.skills-cta h2 {
+  display: flex;
+  min-width: 200px;        /* prevents text from getting squished */
+  text-align: left;        /* left-aligns text */
+  color: var(--sunrise);
+  font-family: var(--font-extra);
+  font-weight: 600;
+  font-size: clamp(14px, 2vw, 16px);    /* responsive text sizing */
+  line-height: 1.5;
+  text-align: right;
+  max-width: 33ch;
+  padding-bottom: 5px;
+}
+
+.skills-hand {
+  max-width: 80px;        /* prevents enormous hand syndrome */
+  height: auto;            /* maintains image proportions */
+  flex-shrink: 0;          /* prevents image from shrinking */
+}
+
+.skills-cta-btn {
+  flex-shrink: 0;          /* prevents button from shrinking */
+}
+
+/* This class selector ruleset styles the primary CTA button's container. The button is horizontally centered. */
+.skills-cta-btn a {
+  margin: auto;     
+  color: var(--pacman);                
+}
+
+
+
 
 
 /* 
@@ -1332,6 +1534,7 @@ max width of 500px. Text is center aligned. */
   gap: 5px;                       /* small space between items */
   max-width: 500px;               /* maximum width is 500px */ /* keeps footer from getting too wide on desktop */
   text-align: center;             /* horizontally centered text */
+  margin: 0 auto;
 }
 
 /* This descendant selector styles boilerplate text in the footer. Text is off-white, centered, semi-bold,
@@ -1527,6 +1730,26 @@ outside the button is clipped. */
     text-align: left;     /* text is left-alignedt */
     justify-self: left;   /* text sits at left edge of its container */
   }
+
+/*++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++*/
+
+/* This class selector ruleset styles the primaray CTA button. CTA is a flexbox with bold retro text, with padding on all sides, 
+and no underline. */
+  .skills-cta {
+    display: flex;                        /* creates a flex container */
+    flex-direction: column;
+    gap: 25px;
+  }
+
+  .skills-cta h2 {
+  text-align: center;
+  max-width: 50ch;
+}
+
+  .skills-hand {
+    transform: rotate(90deg);
+    margin: 10px;
+  }
 }
 
 
@@ -1579,5 +1802,10 @@ and limited to one iteration. */
     animation-duration: 0.01ms !important;      /* animations finish almost instantly */
     transition-duration: 0.01ms !important;     /* transitions finish almost instantly */
     animation-iteration-count: 1 !important;    /* animation stops after one iteration */
+    transform: none;    /* prevents vertical movement */
+  }
+  /* This ruleset prevents skill cards from growing when the user requests reduced motion. */
+  .skill-card:hover {
+    transform: none;    /* prevents vertical movement */
   }
 }
