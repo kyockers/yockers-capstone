@@ -1,5 +1,8 @@
-<!-- Github repo: https://github.com/kyockers/yockers-capstone
-Live link: https://kyockers.github.io/yockers-capstone/services -->
+
+<!--
+Github repo: https://github.com/kyockers/yockers-capstone
+Live link: https://kyockers.github.io/yockers-capstone/services.html 
+-->
 
 <!DOCTYPE html>
 <html lang="en">
@@ -19,7 +22,7 @@ CSS stylesheet.
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-  <title>Experience | Kimberley Yockers</title>
+  <title>Skills | Kimberley Yockers</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -28,13 +31,18 @@ CSS stylesheet.
     rel="stylesheet">
 
   <link rel="stylesheet" href="css/style.css">
+
+  <!-- Loads Tailwind CSS for styling the resume section. -->
+<script src="https://cdn.tailwindcss.com"></script>
+
 </head>
 
 
 <!--.................................................................................................................................-->
 
+
 <!-- This sections creates a container to hold the page's visible, content and assigns it the container style class. -->
-<body class="container">
+<body class="page-container">
 
 <!--  HEADER  -->
   <!-- This section creates a container to hold the page's header, and loads the brand icon. A "back-to-top" link and accessibility 
@@ -42,14 +50,14 @@ CSS stylesheet.
   <header>...</header>          Creates the header container
   class="..."                   Assigns a style class
   <div>...</div>                Holds the brand logo and site navigation 
-  <a href="top">...</a>         Adss a back-to-top link to the logo 
+  <a href="#top">...</a>         Adss a back-to-top link to the logo 
   aria-label="..."              Gives the image-only link an accessible name
   <img src="...">               Loads the logo
   alt="..."                     Creates a description of the logo for screen readers -->
   <header class="site-header">
     <div class="header-inner">
       <a href="#top" class="brand" aria-label="Back to top">
-        <img src="img/brand-logo.svg" alt="KY monogram logo in white and bright yellow, surrounded by a wide, rounded purple border" class="brand-logo">
+        <img src="img/index/brand-logo.svg" alt="KY monogram logo in white and bright yellow, surrounded by a wide, rounded purple border" class="brand-logo">
       </a>
 
 <!--  HAMBURGER BUTTON  -->
@@ -62,9 +70,10 @@ CSS stylesheet.
       aria-label="Open menu"        Gives the hamburger button a screen-reader accessible name
       <span>...</span>              Creates one of the hamburger's lines -->
 
-      <button type="button" class="menu-toggle" aria-expanded="false" aria-controls="primary-nav"
-        aria-label="Open menu">
-        <span class="bar"></span><span class="bar"></span><span class="bar"></span>
+      <button type="button" class="menu-toggle" aria-expanded="false" aria-controls="primary-nav" aria-label="Open menu">
+        <span class="bar" aria-hidden="true"></span>
+        <span class="bar" aria-hidden="true"></span>
+        <span class="bar" aria-hidden="true"></span>
       </button> 
 
 <!--  PRIMARY NAVIGATION  -->
@@ -75,13 +84,14 @@ CSS stylesheet.
       <li>...</li>            Holds a navigation link
       id="primary-nav"        Assigns the ID "primary-nav"
       aria-label="..."        Identifies the navigation for screen-readers
-      <a href="...">...</a>   Creates the link and adds link text -->
+      <a href="...">...</a>   Creates the link and adds link text 
+      aria-current="page"     Designates link as current page (for screen readers) -->
       <nav id="primary-nav" class="primary-nav" aria-label="primary navigation">
         <ul class="navlinks">
-          <li><a href="index.html">home</a></li>          
+          <li><a href="index.html" >home</a></li>          
           <li><a href="about.html">about</a></li>
-          <li><a href="services.html">skills</a></li>
-          <li><a href="gallery.html">portfolio</a></li>
+          <li><a href="services.html" aria-current="page">skills</a></li>
+          <li><a href="gallery.html">portfolio</a></li>          
           <li><a href="contact.html">contact</a></li>
         </ul>
       </nav> 
@@ -98,25 +108,407 @@ CSS stylesheet.
 
 <!--.................................................................................................................................-->
 
+
 <!--  MAIN  -->
-  <!-- This section creates a container hold the page's primary content. The ID identifies the container as the "back-to-top" link destination.
+  <!-- This section creates a container hold the page's primary content. The ID identifies the container as the "back-to-top" 
+  link destination.
   <main>...</main>    Creates the main container
   id="top"            Assigns the ID "top" -->
   <main id="top">
 
 <!-- HERO -->
-    <!-- This section creates containers to hold the page's hero section, headline, and tagline, and adds the headline and tagline.
+    <!-- This section creates containers to hold the page's hero section, headline, and tagline, and adds headline and tagline content.
     <section>...</section>    Creates the hero container
     class="..."               Assigns a style class
     <h1>...</h1>              Adds the page headline
     <p>...</p>                Adds the tagline -->
     <section class="hero-short">
-      <h1>experience</h1>
-      <p class="tagline">A delighful and poignant (but menacing) tagline.</p>
+      <h1>skills</h1>
+      <p class="tagline">(and other important details)</p>
     </section>
 
 
 <!--.................................................................................................................................-->
+
+
+<!--  GRID  -->
+    <!-- This section creates the skills gallery and six skill cards (Web Development, Graphic Design, Programming, Visual Art,
+    Presentation Design, AI Workflows).
+    Each card contains an icon, title, short list of skills, and a link to its related section on the portfolio page.
+    <section>...</section>        Contains the featured skills section
+    class="..."                   Assigns a style class
+    <div>...</div>                Contains the gallery
+    <article>...</article>        Creates a featured skills card
+    <img src="...>                Loads an icon
+    alt="..."                     Adds descritpive text for screen readers
+    <h3>...</h3>                  Adds skill name
+    <p>...</p>                    Adds skill description 
+    <a href="gallery.html#...">   Links to the relevant section of the portfolio page -->
+    <section id="skills" class="skills-section">
+      <h2 class="sr-only">Technical &amp; Creative Skills</h2>
+
+      <div class="skills-gallery">
+        
+        <article class="skill-card">
+          <img src="img/services/skills-web-icon.png" class="skill-icon" alt="purple and white cartoon-style web browser with fake code on the screen">
+          <h3>Web Development</h3>
+          <p>HTML, CSS, Tailwind, SVG animation</p>
+          <a href="gallery.html#web">click to view</a>
+        </article>
+
+        <article class="skill-card">
+          <img src="img/services/skills-design-icon.png" class="skill-icon" alt="purple and white cartoon-style laptop with a ruler pencil on its screen">
+          <h3>Graphic Design</h3>
+          <p>Adobe Creative Suite, Figma, Canva, ArcGIS</p>
+          <a href="gallery.html#design">click to view</a>
+        </article>
+
+        <article class="skill-card">
+          <img src="img/services/skills-programming-icon.png" class="skill-icon" alt="purple and white cartoon-style laptop with fake code on the screen">
+          <h3>Programming</h3>
+          <p>SQL, Python, Javascript</p>
+          <a href="gallery.html#code">click to view</a>
+        </article>
+
+        <article class="skill-card">
+          <img src="img/services/skills-art-icon.png" class="skill-icon" alt="purple and white cartoon-style paint palette">
+          <h3>Visual Art</h3>
+          <p>Painting &amp; Illustration</p>
+          <a href="gallery.html#art">click to view</a>
+        </article>
+
+        <article class="skill-card">
+          <img src="img/services/skills-presentation-icon.png" class="skill-icon" alt="purple and white cartoon-style presentation on a projection screen">
+          <h3>Presentation Design</h3>
+          <p>Keynote, PowerPoint, Theme Development &amp; Animation</p>
+          <a href="gallery.html#presentations">click to view</a>
+        </article>
+
+        <article class="skill-card">
+          <img src="img/services/skills-ai-icon.png" class="skill-icon" alt="purple and white cartoon-style talk bubble with fake code inside">
+          <h3>AI Workflows</h3>
+          <p>Content &amp; prototyping</p>
+          <a href="gallery.html#ai-workflows">click to view</a>
+        </article>
+
+      </div>
+    </section>
+
+<!--.................................................................................................................................-->
+
+<!-- TAILWIND SECTION -->
+
+<!-- RESUME CONTAINER -->
+    <!-- This section creates a responsive resume with a white background, rounded corners, padding on all sides, and a 
+    small drop shadow.
+    max-w-[1100px]      Sets maximum container width
+    mx-auto             Horizontally centers container
+    my-12               Adds vertical margins
+    p-8 md:p-12         Increases padding on wide displays
+    bg-white            White background
+    rounded-tr-full     Large rounded top-right corner
+    rounded-b-full      Rounded bottom corners
+    shadow-xl           Adds a drop shadow -->
+    <section id="resume"
+      class="max-w-[1100px] mx-auto my-12
+      p-8 md:p-12 bg-white
+      rounded-tr-3xl rounded-b-3xl
+      shadow-xl">
+
+<!-- RESUME HEADING -->
+      <h2 class="text-left text-5xl
+        text-[var(--sunset)] font-bold
+        py-8">
+        R&eacute;sum&eacute;
+      </h2>
+
+<!-- RESUME GRID -->
+      <!-- Grid has one column on narrow displays and two columns on wide displays. -->
+
+      <div class="grid grid-cols-1
+        lg:grid-cols-[2fr_1fr] gap-20">
+
+<!-- EXPERIENCE SECTION -->
+        <div class="ml-0 min-w-0
+          border-t-4 border-[var(--pacman)]
+          text-left">
+
+          <h3 class="inline-block text-3xl
+            font-semibold pt-8 pb-4">
+            Experience
+          </h3>
+
+<!-- JOBS LIST -->
+          <!-- Grid arranges job entries in a column with even spacing. -->
+          <div class="grid gap-4">
+
+<!-- JOB ENTRIES -->
+            <!-- Each article contains a job title, employment dates, and description. A off-white background and subtle drop shadow 
+             appear on hover. Transitions are disabled when reduced-motion is enabled. -->
+            <article class="p-4 rounded-xl
+              hover:bg-[var(--fog)] hover:shadow-md
+              transition duration-200
+              motion-reduce:transition-none">
+
+              <h4 class="text-lg font-bold text-[var(--sunset)]">
+                Freelance
+              </h4>
+              <p class="text-sm font-semibold mb-2">
+                Graphic Designer | 2020-2026
+              </p>
+              <p class="text-sm leading-relaxed">
+                Job description
+              </p>
+            </article>
+
+            <article class="p-4 rounded-xl
+              hover:bg-[var(--fog)] hover:shadow-md
+              transition duration-200
+              motion-reduce:transition-none">
+
+              <h4 class="text-lg font-bold text-[var(--sunset)]">
+                Spectrum Group Productions
+              </h4>
+              <p class="text-sm font-semibold mb-2">
+                Senior Graphic Designer | 2010-2019
+              </p>
+              <p class="text-sm leading-relaxed">
+                Job description
+              </p>
+            </article>
+
+            <article class="p-4 rounded-xl
+              hover:bg-[var(--fog)] hover:shadow-md
+              transition duration-200
+              motion-reduce:transition-none">
+
+              <h4 class="text-lg font-bold text-[var(--sunset)]">
+                L&amp;M Production Design Group
+              </h4>
+              <p class="text-sm font-semibold mb-2">
+                Graphic Designer | 2000-2010
+              </p>
+              <p class="text-sm leading-relaxed">
+                Job description
+              </p>
+            </article>
+
+            <article class="p-4 rounded-xl
+              hover:bg-[var(--fog)] hover:shadow-md
+              transition duration-200
+              motion-reduce:transition-none">
+
+              <h4 class="text-lg font-bold text-[var(--sunset)]">
+                Cactus Advertising
+              </h4>
+              <p class="text-sm font-semibold mb-2">
+                Graphic Designer | 2000
+              </p>
+              <p class="text-sm leading-relaxed">
+                Job description
+              </p>
+            </article>
+
+          </div> <!-- /JOBS LIST -->
+        </div> <!-- /EXPERIENCE SECTION -->
+
+<!-- SIDEBAR CONTAINER -->
+        <!-- Education and Skills sections stack vertically and have a yellow line bewtween them. -->
+        <div class="flex flex-col gap-8 min-w-0">
+
+<!-- EDUCATION SECTION -->
+          <div class="border-t-4 border-[var(--pacman)]">
+
+            <h3 class="inline-block text-3xl
+              font-semibold pt-8 pb-4">
+              Education
+            </h3>
+
+            <div class="grid gap-4 px-2">
+              <div>
+                <h4 class="font-bold text-[var(--sunset)] ">
+                  Northern Virginia Community College
+                </h4>
+                <p class="text-sm">
+                <i>Summer 2027</i><br>
+                  CSC, Web Development 
+                </p>
+              </div>
+
+              <div>
+                <h4 class="font-bold text-[var(--sunset)]">
+                  Northern Virginia Community College
+                </h4>
+                <p class="text-sm">
+                  <i>2025</i><br>
+                  CSC, Geographic Information Systems 
+                </p>
+              </div>
+
+              <div>
+                <h4 class="font-bold text-[var(--sunset)]">
+                  University of Pittsburgh
+                </h4>
+                <p class="text-sm"> <i>2025</i><br>
+                  BA, Fine Art &amp; Graphic Design
+                </p>
+              </div>
+            </div>
+          </div> <!-- /EDUCATION SECTION -->
+
+
+<!-- SKILLS SECTION -->
+      <!-- This section adss technical skills. Items are arrenges in a grid columbn with even spacing.
+      Category headings are bold and purple. Descriptive text is smaller and dark grey.
+
+      border-t-4              Adds a 4px top border
+      border-[var(--pacman)]  Yellow border color
+      grid                    Creates a grid container
+      gap-4                   Adds space between skill groups
+      font-bold               Bold text
+      text-[var(--sunset)]    Purple text
+      text-sm                 Small text size
+      leading-relaxed         Increases line spacing -->
+
+      <div class="border-t-4 border-[var(--pacman)]">
+
+        <h3 class="inline-block text-3xl
+          font-semibold pt-8 pb-4">
+          Skills
+        </h3>
+
+        <div class="grid gap-4">
+
+          <div>
+            <h4 class="font-bold text-[var(--sunset)]">
+              Web Development
+            </h4>
+            <p class="text-sm leading-relaxed">
+              HTML5, CSS3, JavaScript, Tailwind CSS, responsive design, CSS Grid, Flexbox, SVG animation, web accessibility
+            </p>
+          </div>
+
+          <div>
+            <h4 class="font-bold text-[var(--sunset)]">
+              Programming &amp; Data
+            </h4>
+            <p class="text-sm leading-relaxed">
+              Python, SQL, Javascript 
+            </p>
+          </div>
+
+          <div>
+            <h4 class="font-bold text-[var(--sunset)]">
+              Development Tools
+            </h4>
+            <p class="text-sm leading-relaxed">
+              VS Code, GitHub, Chrome DevTools
+            </p>
+          </div>
+
+          <div>
+            <h4 class="font-bold text-[var(--sunset)]">
+              Graphic &amp; UI Design
+            </h4>
+            <p class="text-sm leading-relaxed">
+              Photoshop, Illustrator, InDesign, Acrobat, Figma, Canva
+            </p>
+          </div>
+
+          <div>
+            <h4 class="font-bold text-[var(--sunset)]">
+              Content Management
+            </h4>
+            <p class="text-sm leading-relaxed">
+              WordPress, Wix
+            </p>
+          </div>
+
+          <div>
+            <h4 class="font-bold text-[var(--sunset)]">
+              Presentation Design
+            </h4>
+            <p class="text-sm leading-relaxed">
+              PowerPoint, Keynote, custom themes, motion graphics, on-site graphics operation
+            </p>
+          </div>
+
+          <div>
+            <h4 class="font-bold text-[var(--sunset)]">
+              Geographic Information Systems
+            </h4>
+            <p class="text-sm leading-relaxed">
+              ArcGIS, data sourcing, .csv creation, 2- and 3-d analysis and visualization, 3-d modelling
+            </p>
+          </div>
+
+          <div>
+            <h4 class="font-bold text-[var(--sunset)]">
+              AI-Assisted Workflows
+            </h4>
+            <p class="text-sm leading-relaxed">
+              Content development, prototyping, having fun with robots
+            </p>
+          </div>
+        </div> <!-- /SKILLS GRID -->
+      </div> <!-- /SKILLS SECTION -->
+    </div> <!-- /SIDEBAR CONTAINER -->
+  </div> <!-- /RESUME GRID -->
+
+  <!-- DOWNLOAD LINK -->
+  <!-- This section creates the download link. Link is centered and has a yellow background, purple text, three rounded corners, 
+   hover effects, visible keyboard focus, and reduced-motion support. -->
+
+<div class="col-span-full flex justify-center mt-12 mb-4">
+    <a href="docs/yockers-resume.pdf"
+      class="inline-block 
+      rounded-xl 
+      rounded-br-none
+      bg-[var(--pacman)] px-6 py-3
+      text-[var(--sunset)] text-sm font-bold
+      text-center no-underline shadow-sm
+
+      hover:bg-[var(--sunset)]
+      hover:text-[var(--pacman)]
+      hover:shadow-xl
+      hover:scale-105 transition duration-200
+
+      active:scale-95
+
+      motion-reduce:transform-none
+      motion-reduce:transition-none
+      focus-visible:outline
+      focus-visible:outline-2
+      focus-visible:outline-[var(--sunrise)]
+      focus-visible:outline-offset-4"
+
+      download>
+      Download R&eacute;sum&eacute; (.pdf)
+    </a>
+  </div> <!-- /DOWNLOAD LINK -->
+</section> <!-- /RESUME CONTAINER -->
+
+
+
+
+<!--.................................................................................................................................-->
+
+
+<!--  CTA (contact)  -->
+    <!-- This section creates the contact CTA with a heading, a decorative pointing hand illustration, and a link to the Contact page. -->
+    <section class="skills-cta">
+      <h2>Want to hire me (or just find out more about what makes me tick)? I'd love to hear from you!</h2>
+      <img src="img/contact/hand.png" class="skills-hand" alt="">
+      <div class="skills-cta-btn">
+        <a href="contact.html" class="skills-link">contact me</a>
+      </div>
+    </section>
+        
+  </main>
+
+
+<!--.................................................................................................................................-->
+
 
 <!--  FOOTER  -->
   <!-- This section creates the footer container and adds the semantic email link.
@@ -144,18 +536,18 @@ CSS stylesheet.
         <li>
           <a href="https://www.linkedin.com/in/kyockers/" target="_blank" rel="noopener noreferrer"
             aria-label="LinkedIn profile">
-            <img src="img/linkedin-logo.svg" class="footer-icon" alt="LinkedIn logo">
+            <img src="img/index/linkedin-logo.svg" class="footer-icon" alt="LinkedIn logo">
           </a>
         </li>        
         <li>
           <a href="https://github.com/kyockers" target="_blank" rel="noopener noreferrer" aria-label="GitHub profile">
-            <img src="img/github-logo.svg" class="footer-icon" alt="GitHub logo">
+            <img src="img/index/github-logo.svg" class="footer-icon" alt="GitHub logo">
           </a>
         </li>
         <li>
           <a href="https://www.instagram.com/princess.death.goddess/" target="_blank" rel="noopener noreferrer"
             aria-label="Instagram profile">
-            <img src="img/instagram-logo.svg" class="footer-icon" alt="Instagram logo">
+            <img src="img/index/instagram-logo.svg" class="footer-icon" alt="Instagram logo">
           </a>
         </li>
       </ul>
@@ -169,13 +561,10 @@ CSS stylesheet.
     </div>
   </footer>
 
-<!--.................................................................................................................................-->
-
 <!--  JAVASCRIPT  -->
-  <!--This section loads and executes the javascript that controls the mobile nav drawer, the hamburger button, 
-  and the hidden backdrop.
+  <!--This section loads and executes the javascript that controls the mobile nav drawer, the hamburger button, and the hidden backdrop.
   <script>...</script>  Loads and executes the script (js/script.js) -->
-  <script src="js/script.js"></script>
+  <script src="js/script.js"></script> 
   
 </body>
 </html>
