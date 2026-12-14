@@ -116,8 +116,8 @@ The website was tested at the following viewport widths:
 
 ### Lighthouse Audit
 
-- Accessibility: [FILL IN]
-- Best Practices: [FILL IN]
+- Accessibility: 100 (Index is 98)
+- Best Practices: 96  
 
 ## Credits and Acknowledgments
 
