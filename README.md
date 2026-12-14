@@ -140,16 +140,12 @@ The website was tested at the following viewport widths:
 
 ### Stock Images
 
-Original vector artwork sourced from VectorStock:
+- [oculo — VectorStock](https://www.vectorstock.com/royalty-free-vectors/vectors-by_oculo)
+- [rshashank19 — VectorStock](https://www.vectorstock.com/royalty-free-vectors/vectors-by_rshashank19)
 
-- [oculo](https://www.vectorstock.com/royalty-free-vectors/vectors-by_oculo)
-- [rshashank19](https://www.vectorstock.com/royalty-free-vectors/vectors-by_rshashank19)
+Original vector artwork purchased and licensed through VectorStock using paid credits.
 
-License: Pro license — commercial use.
-
-Vector artwork customized by Kimberley Yockers to fit the website's design.
-
-Copyright of the original artwork remains with the respective artists.
+Artwork customized by Kimberley Yockers to complement the website's visual design.
 
 ### AI Assistance
 
