@@ -17,7 +17,6 @@ CSS stylesheet.
 <link href...>                Loads the selected Google Fonts
 <link rel="stylesheet" href="css/style.css"> Loads the CSS stylesheet (style.css)
 -->
-
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -38,28 +37,25 @@ CSS stylesheet.
 
 
 <!-- This sections creates a container to hold the page's visible, content and assigns it the container style class. -->
-
 <body class="container">
 
-  <!--  HEADER  -->
+<!--  HEADER  -->
   <!-- This section creates a container to hold the page's header, and loads the brand icon. A "back-to-top" link and accessibility 
   features are added to the logo.
   <header>...</header>          Creates the header container
   class="..."                   Assigns a style class
   <div>...</div>                Holds the brand logo and site navigation 
-  <a href="#top">...</a>        Adds a back-to-top link to the logo 
+  <a href="#top">...</a>         Adss a back-to-top link to the logo 
   aria-label="..."              Gives the image-only link an accessible name
   <img src="...">               Loads the logo
   alt="..."                     Creates a description of the logo for screen readers -->
   <header class="site-header">
     <div class="header-inner">
       <a href="#top" class="brand" aria-label="Back to top">
-        <img src="img/brand-logo.svg"
-          alt="KY monogram logo in white and bright yellow, surrounded by a wide, rounded purple border"
-          class="brand-logo">
+        <img src="img/brand-logo.svg" alt="KY monogram logo in white and bright yellow, surrounded by a wide, rounded purple border" class="brand-logo">
       </a>
 
-      <!--  HAMBURGER BUTTON  -->
+<!--  HAMBURGER BUTTON  -->
       <!-- This section creates the hamburger button that controls the mobile navigation drawer, and adds the button's accessibilty features.
       <button>...</button>          Creates the button's container
       type="button"                 Identifies it as a button
@@ -74,9 +70,9 @@ CSS stylesheet.
         <span class="bar" aria-hidden="true"></span>
         <span class="bar" aria-hidden="true"></span>
         <span class="bar" aria-hidden="true"></span>
-      </button>
+      </button> 
 
-      <!--  PRIMARY NAVIGATION  -->
+<!--  PRIMARY NAVIGATION  -->
       <!-- This section creates a container for the sites's primary navigation,and adds a link for each of the site's five pages.
       <nav>...</nav>          Contains the site's primary navigation
       class="..."             Assigns a style class
@@ -84,20 +80,30 @@ CSS stylesheet.
       <li>...</li>            Holds a navigation link
       id="primary-nav"        Assigns the ID "primary-nav"
       aria-label="..."        Identifies the navigation for screen-readers
-      <a href="...">...</a>   Creates the link and adds link text -->
+      <a href="...">...</a>   Creates the link and adds link text 
+      aria-current="page"     Designates link as current page (for screen readers) -->
       <nav id="primary-nav" class="primary-nav" aria-label="primary navigation">
         <ul class="navlinks">
-          <li><a href="index.html">home</a></li>
+          <li><a href="index.html">home</a></li>          
           <li><a href="about.html">about</a></li>
           <li><a href="services.html">skills</a></li>
-          <li><a href="gallery.html" aria-current="page">portfolio</a></li>
-          <li><a href="contact.html">contact</a></li>
+          <li><a href="gallery.html">portfolio</a></li>          
+          <li><a href="contact.html" aria-current="page">contact</a></li>
         </ul>
-      </nav>
-    </div>
-  </header>
+      </nav> 
+    </div> 
 
-  <!--  BACKDROP  -->
+<!-- SCROLL PROGRESS INDICATOR -->
+    <!-- This section creates a scroll bar under the header that fills as the page scrolls down. 
+    <div class="scroll-track">...</div>   Holds the scroll bar
+    aria-hidden="true"                    Hides the bar from screen readers
+    <div class="scroll-progress">         Creates the scroll bar -->
+    <div class="scroll-track" aria-hidden="true">
+      <div class="scroll-progress"></div>
+    </div>
+  </header> <!-- /HEADER -->
+
+<!--  BACKDROP  -->
   <!-- This section creates a backdrop (used by script.js to close the navigation drawer). Backdrop is hidden on page load.
   <div>...</div>        Creates the backdrop's container 
   class="..."           Assigns a style class
@@ -143,15 +149,15 @@ CSS stylesheet.
         <div>...</div>        Creates an input field 
         class="..."           Assigns a style class
         <label>...</label>    Adds a visible text label to a form field
-        for="..."             ???
+        for="..."             Associates the label with the input field's ID
         type="..."            Designates the field's input type (text or email) 
         id="..."              Assign the field an ID
         name="..."            Assigns the field a name
         required              Makes the field required 
-        minlength="10"        Minimum input length is 10 characters -->
+        minlength="2"        Minimum input length is 2 characters -->
         <div class="fs-field">
           <label class="fs-label" for="name">name</label>
-          <input class="fs-input" type="text" id="name" name="name" minlength="10" required>
+          <input class="fs-input" type="text" id="name" name="name" minlength="2" required>
         </div>
 
         <div class="fs-field">
@@ -169,7 +175,7 @@ CSS stylesheet.
         <div>...</div>              Creates an input field 
         class="..."                 Assigns a style class
         <label>...</label>          Adds a visible text label to a form field
-        for="message"               ???
+        for="message"               Associates the label with the message field
         <textarea>...</textarea>    Creates the message's input box
         id="message"                Assigns the ID "message" 
         name="message"              Assigns the field a name
@@ -191,13 +197,6 @@ CSS stylesheet.
         </div>
 
       </form><!--/contact form-->
-
-      <!-- This section sumbits the completed form to the Formspree server. 
-      <form>...</form>    Opens connection to the server   
-      id="contact-form"   Assigns it the ID "contact-form"
-      action="..."        Connects to the Formspree server
-      method="POST"       Sends the completed form to the server -->
-      <form id="contact-form" action="https://formspree.io/f/mjyrkwvd" method="POST"></form>
     </section>
 
 
@@ -219,7 +218,7 @@ CSS stylesheet.
       <div class="contact-intro">
         <h2>not a form person?</h2>
         <p class="contact-text">That's okay! There are other ways to find me.</p>
-        <img src="img/hand.png" class="pointing-hand" alt="vintage-style illustrated hand in fucschia, yellow, and purple pointing to the right">
+        <img src="img/contact/hand.png" class="pointing-hand" alt="vintage-style illustrated hand in fucschia, yellow, and purple pointing to the right">
       </div>
 
 <!-- PERSONAL CONTACT -->
@@ -239,7 +238,7 @@ CSS stylesheet.
 
         <!-- Email -->
         <div class="contact-item">  
-          <img src="img/email-icon.svg" class="contact-icon" alt="cute, cartoon-style smiling yellow notecard sticking out of a fuschia envelope">
+          <img src="img/contact/email-icon.svg" class="contact-icon" alt="cute, cartoon-style smiling yellow notecard sticking out of a fuschia envelope">
           <div class="contact-text">
             <h3>email</h3>
             <a href="mailto:kim.yockers@gmail.com" class="contact-link" rel="noopener noreferrer">kim.yockers@gmail.com</a>
@@ -248,7 +247,7 @@ CSS stylesheet.
 
         <!-- Phone -->
         <div class="contact-item">  
-          <img src="img/talk-icon.svg" class="contact-icon" alt="rounded, purple talk bubble with bright yellow text that says hi!">
+          <img src="img/contact/talk-icon.svg" class="contact-icon" alt="rounded, purple talk bubble with bright yellow text that says hi!">
           <div class="contact-text">
             <h3>phone</h3>
             <a href="tel:+15712345678" class="contact-link">571-234-5678</a>
@@ -257,7 +256,7 @@ CSS stylesheet.
 
         <!-- Snail -->
         <div class="contact-item">  
-          <img src="img/snail-icon.svg" class="contact-icon" alt="cute, cartoon-style purple snail with a fuschia shell">
+          <img src="img/contact/snail-icon.svg" class="contact-icon" alt="cute, cartoon-style purple snail with a fuschia shell">
           <div class="contact-text">
             <h3>snail</h3>
             <address>5408 Port Royal Rd.<br>Springfield, VA 22151</address>
@@ -268,10 +267,10 @@ CSS stylesheet.
   </main>
 
 
-  <!--.................................................................................................................................-->
+<!--.................................................................................................................................-->
 
 
-  <!--  FOOTER  -->
+<!--  FOOTER  -->
   <!-- This section creates the footer container and adds the semantic email link.
   <footer>...</footer>        Contains the footer section
   id="footer"                 Assigns it the ID "footer" 
@@ -292,14 +291,14 @@ CSS stylesheet.
       rel="noopener noreferrer"   Prevents the new page from accessing this page
       aria-label="..."            Gives the link a screen-reader accessible name
       <img src="...">...</img>    Loads the link's icon 
-      alt="..."                   Adds descriptive text to the icon -->
+      alt="..."                   Adds descriptive text to the icon --> 
       <ul class="social-list">
         <li>
           <a href="https://www.linkedin.com/in/kyockers/" target="_blank" rel="noopener noreferrer"
             aria-label="LinkedIn profile">
             <img src="img/linkedin-logo.svg" class="footer-icon" alt="LinkedIn logo">
           </a>
-        </li>
+        </li>        
         <li>
           <a href="https://github.com/kyockers" target="_blank" rel="noopener noreferrer" aria-label="GitHub profile">
             <img src="img/github-logo.svg" class="footer-icon" alt="GitHub logo">
@@ -316,17 +315,16 @@ CSS stylesheet.
     <!-- This section adds copyright information.
     <div>...</div>      Holds the copyright 
     class="..."         Assigns a style class
-    <p>&copy;...</p>    Adds copyright symbol (&copy;), date, and author name-->
+    <p>&copy;...</p>    Adds copyright symbol (&copy;), date, and author name-->    
     <div class="footer-boilerplate">
       <p>&copy;2026 Kimberley Yockers</p>
     </div>
   </footer>
 
-  <!--  JAVASCRIPT  -->
+<!--  JAVASCRIPT  -->
   <!--This section loads and executes the javascript that controls the mobile nav drawer, the hamburger button, and the hidden backdrop.
   <script>...</script>  Loads and executes the script (js/script.js) -->
-  <script src="js/script.js"></script>
-
+  <script src="js/script.js"></script> 
+  
 </body>
-
 </html>

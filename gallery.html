@@ -1,3 +1,4 @@
+
 <!-- Github repo: https://github.com/kyockers/yockers-capstone
 Live link: https://kyockers.github.io/yockers-capstone/gallery -->
 
@@ -30,7 +31,9 @@ CSS stylesheet.
   <link rel="stylesheet" href="css/style.css">
 </head>
 
+
 <!--.................................................................................................................................-->
+
 
 <!-- This sections creates a container to hold the page's visible, content and assigns it the container style class. -->
 <body class="container">
@@ -76,18 +79,28 @@ CSS stylesheet.
       <li>...</li>            Holds a navigation link
       id="primary-nav"        Assigns the ID "primary-nav"
       aria-label="..."        Identifies the navigation for screen-readers
-      <a href="...">...</a>   Creates the link and adds link text -->
+      <a href="...">...</a>   Creates the link and adds link text 
+      aria-current="page"     Designates link as current page (for screen readers) -->
       <nav id="primary-nav" class="primary-nav" aria-label="primary navigation">
         <ul class="navlinks">
-          <li><a href="index.html">home</a></li>          
+          <li><a href="index.html" >home</a></li>          
           <li><a href="about.html">about</a></li>
           <li><a href="services.html">skills</a></li>
           <li><a href="gallery.html" aria-current="page">portfolio</a></li>          
           <li><a href="contact.html">contact</a></li>
         </ul>
       </nav> 
-    </div> 
-  </header>
+    </div>
+     
+<!-- SCROLL PROGRESS INDICATOR -->
+    <!-- This section creates a scroll bar under the header that fills as the page scrolls down. 
+    <div class="scroll-track">...</div>   Holds the scroll bar
+    aria-hidden="true"                    Hides the bar from screen readers
+    <div class="scroll-progress">         Creates the scroll bar -->
+    <div class="scroll-track" aria-hidden="true">
+      <div class="scroll-progress"></div>
+    </div>
+  </header> <!-- /HEADER -->
 
 <!--  BACKDROP  -->
   <!-- This section creates a backdrop (used by script.js to close the navigation drawer). Backdrop is hidden on page load.
@@ -96,7 +109,9 @@ CSS stylesheet.
   hidden                Hides the backdrop -->
   <div class="nav-backdrop" hidden></div>
 
+  
 <!--.................................................................................................................................-->
+
 
 <!--  MAIN  -->
   <!-- This section creates a container hold the page's primary content. The ID identifies the container as the "back-to-top" link destination.
@@ -109,7 +124,8 @@ CSS stylesheet.
     <section>...</section>    Creates the hero container
     class="..."               Assigns a style class
     <h1>...</h1>              Adds the page headline
-    <p>...</p>                Adds the tagline -->
+    <p>...</p>                Adds the tagline
+    <span>...</span>          Groups a segment of text -->
     <section class="hero-short">
       <h1>portfolio</h1>
       <p class="tagline">A curated selection of my <span class="strikethru">masterpieces</span> work.</p>
@@ -118,6 +134,7 @@ CSS stylesheet.
 <!-- GALLERY -->
     <!-- This section creates the portfolio gallery's container and grid. 
     <section>...</section>    Creates the gallery section's container
+    class="..."               Assigns a style class
     <div>...</div>            Creates the gallery grid -->
     <section class="portfolio-gallery">
       <div class="gallery-grid">
@@ -146,45 +163,12 @@ CSS stylesheet.
         <span class="...">...</span>    Applies a style class to the grouped segment of text            
         <figcaption>...</figcaption>    Adds caption text -->
         <figure class="image-card">
-          <a href="https://kyockers.github.io/yockers-ai-mini/" target="_blank" rel="noopener noreferrer" aria-label="click to open Discount Bats AI demo (opens in a new tab)">
-            <img src="img/gallery/web/ai-demo.png" class="gallery-image" alt="black and white image of Discount Bats logo text surrounded by flying cartoon bats">
+          <a href="https://kyockers.github.io/yockers-tailwind/" target="_blank" rel="noopener noreferrer" aria-label="click to open Visit R'lyeh website (opens in a new tab)">
+            <img src="img/gallery/web/tailwind-demo.png" class="gallery-image" alt="screengrab of tailwind demo site with dark blue and lime green color palette">
             <span class="gallery-link-note">click to open</span>
           </a>
-          <figcaption><em>Discount Bats!</em><br>
-            AI-assisted design mini-project. 2026<br>
-            <span class="small-text">Built for ITD210: Web Page Design 2</span>
-          </figcaption>
-        </figure>
-
-        <figure class="image-card">
-          <a href="https://kyockers.github.io/yockers_svg_scene/" target="_blank" rel="noopener noreferrer" aria-label="click to open Cactus Boat SVG demo (opens in a new tab)">
-            <img src="img/gallery/web/svg-animation.png" class="gallery-image" alt="image of a haopy green cactus holding a tiny blue flag and riding in a little orange boat, surrounded by large, bold text reading Cactus Boat; the cactus forms the t in Cactus">
-            <span class="gallery-link-note">click to open</span>
-          </a>
-          <figcaption><em>Cactus Boat</em><br>
-            Original, hand-coded SVG scene. 2026<br>
-          <span class="small-text">Built for ITD210: Web Page Design 2</span>
-          </figcaption>
-        </figure>
-
-        <figure class="image-card">
-          <a href="https://kyockers.github.io/pukelele/" target="_blank" rel="noopener noreferrer" aria-label="click to open Pukelele website (opens in a new tab)">
-            <img src="img/gallery/web/pukelele-site.png" class="gallery-image" alt="homepage for the Pukelele website, that has a purple background, pink and yellow text, and a cartoon of a ukelele puking out a rainbow">
-            <span class="gallery-link-note">click to open</span>
-          </a>
-          <figcaption><em>Pukelele</em><br>
-            Non-responsive (desktop-only) capstone project. 2025<br>
-          <span class="small-text">Built for ITE170: Multimedia Design</span>
-          </figcaption>
-        </figure>
-
-        <figure class="image-card">
-          <a href="https://kyockers.github.io/rwd3-yockers/" target="_blank" rel="noopener noreferrer" aria-label="click to open All About Clamps demo (opens in a new tab)">
-            <img src="img/gallery/web/clamps-demo.png" class="gallery-image" alt="screengrab of blue-toned All About Clamps website">
-            <span class="gallery-link-note">click to open</span>
-          </a>
-          <figcaption><em>All About Clamps!</em><br>
-            Responsive Design Demo. 2026<br>
+          <figcaption><em>Visit R'lyeh</em><br>
+            Tailwind Demo. 2026<br>
           <span class="small-text">Built for ITD210: Web Page Design 2</span>
           </figcaption>
         </figure>
@@ -198,19 +182,51 @@ CSS stylesheet.
             Features four animation techniques. 2026<br>
           <span class="small-text">Built for ITD210: Web Page Design 2</span>
           </figcaption>
-        </figure>
+        </figure> 
 
         <figure class="image-card">
-          <a href="https://kyockers.github.io/yockers-tailwind/" target="_blank" rel="noopener noreferrer" aria-label="click to open Visit R'lyeh website (opens in a new tab)">
-            <img src="img/gallery/web/tailwind-demo.png" class="gallery-image" alt="screengrab of tailwind demo site with dark blue and lime green color palette">
+          <a href="https://kyockers.github.io/rwd3-yockers/" target="_blank" rel="noopener noreferrer" aria-label="click to open All About Clamps demo (opens in a new tab)">
+            <img src="img/gallery/web/clamps-demo.png" class="gallery-image" alt="screengrab of blue-toned All About Clamps website">
             <span class="gallery-link-note">click to open</span>
           </a>
-          <figcaption><em>Visit R'lyeh</em><br>
-            Tailwind Demo. 2026<br>
+          <figcaption><em>All About Clamps!</em><br>
+            Responsive Design Demo. 2026<br>
+          <span class="small-text">Built for ITD210: Web Page Design 2</span>
+          </figcaption>
+        </figure>       
+
+        <figure id="code" class="image-card">
+          <a href="https://kyockers.github.io/yockers_svg_scene/" target="_blank" rel="noopener noreferrer" aria-label="click to open Cactus Boat SVG demo (opens in a new tab)">
+            <img src="img/gallery/web/svg-animation.png" class="gallery-image" alt="image of a haopy green cactus holding a tiny blue flag and riding in a little orange boat, surrounded by large, bold text reading Cactus Boat; the cactus forms the t in Cactus">
+            <span class="gallery-link-note">click to open</span>
+          </a>
+          <figcaption><em>Cactus Boat</em><br>
+            Original, hand-coded SVG scene. 2026<br>
           <span class="small-text">Built for ITD210: Web Page Design 2</span>
           </figcaption>
         </figure>
 
+        <figure id="ai-workflows" class="image-card">
+          <a href="https://kyockers.github.io/yockers-ai-mini/" target="_blank" rel="noopener noreferrer" aria-label="click to open Discount Bats AI demo (opens in a new tab)">
+            <img src="img/gallery/web/ai-demo.png" class="gallery-image" alt="black and white image of Discount Bats logo text surrounded by flying cartoon bats">
+            <span class="gallery-link-note">click to open</span>
+          </a>
+          <figcaption><em>Discount Bats!</em><br>
+            AI-assisted design mini-project. 2026<br>
+            <span class="small-text">Built for ITD210: Web Page Design 2</span>
+          </figcaption>
+        </figure>
+
+        <figure class="image-card">
+          <a href="https://kyockers.github.io/pukelele/" target="_blank" rel="noopener noreferrer" aria-label="click to open Pukelele website (opens in a new tab)">
+            <img src="img/gallery/web/pukelele-site.png" class="gallery-image" alt="homepage for the Pukelele website, that has a purple background, pink and yellow text, and a cartoon of a ukelele puking out a rainbow">
+            <span class="gallery-link-note">click to open</span>
+          </a>
+          <figcaption><em>Pukelele</em><br>
+            Non-responsive (desktop-only) capstone project. 2025<br>
+          <span class="small-text">Built for ITE170: Multimedia Design</span>
+          </figcaption>
+        </figure>
 
 <!-- DESIGN TITLE CARD-->
         <figure id="design" class="title-card">
@@ -244,7 +260,7 @@ CSS stylesheet.
         <img src="...">               Loads an image
         alt="..."                     Adds descriptive text
         <figcaption>...</figcaption>  Adds caption text -->
-        <figure class="image-card">
+        <figure id="presentations" class="image-card">
           <img src="img/gallery/design/uw-theme.png" class="gallery-image" alt="three white silhouettes wearing tshirts that say Live United, in front of dark blue background beside stylized headline text reading Mobilize for Impact">
           <figcaption>Conference Branding</figcaption>
         </figure>
@@ -285,6 +301,7 @@ CSS stylesheet.
         <video>...</video>            Contains a video
         controls                      Adds video playback controls
         preload="metadata"            Requests video metadata on page load
+                aria-label="..."          Provides an accessible name for the video
         <source src="...">            Specifies the video file
         type="video/mp4"              Identifies the media type as video
         <a href="...">                Adds a fallback link to the video
@@ -295,22 +312,64 @@ CSS stylesheet.
             Your browser does not support embedded video.  <!-- error message will display only if playback is not supported -->
             <a href="media/amtrak.mp4">Download the video</a> instead!  <!-- download link will display if playback is not supported -->
           </video>
-          <figcaption>
+
+<!-- amtrak card -->          
+          <!-- This section adds descriptive text of the animation's visuals. 
+          <details>...</details>    Holds the description
+          class="..."               Assigns a style class 
+          <summary>...</summary>    Adds a visible label, used to open/close the description paragraph
+          <p>...</p>                Adds the descriptive text
+          <ul>...</ul>              Organizes text into a bulleted list
+          <li>...</li>              Adds a list item 
+          <span>...</span>          Groups text for separate styling
+          <em>...</em>              Italicizes video title -->
+          <details class="video-description"> 
+            <summary>video description: Security Minute</summary> 
+            <p>This silent, animated public safety announcement opens with a stylized Amtrak employee walking across a 
+              blue background. Animated circular lines transition into a clock displaying the title “Security Minute.”</p>
+            <p>White kinetic typography and bright blue animated icons appear against a black background, emphasizing the 
+              following safety messages:</p>
+              <ul>
+                <li>If you see something, say something.</li>
+                <li>See something, text something.</li>
+                <li>See something, do something.</li>
+                <li>Look up. Speak up.</li>
+                <li>If everyone thinks someone else will report it, no one will.</li>
+                <li>It doesn't hurt to be alert.</li>
+                <li>We are all on duty.</li>
+                <li>Being vigilant begins with you!</li>
+                <li>Be a part of our neighborhood watch.</li>
+                <li>No matter how you say it, everyone plays an important role in keeping Amtrak safe and secure.</li>
+              </ul>
+              <p>The animation concludes with the Amtrak logo and instructions for reporting suspicious or unusual activity: 
+                call Amtrak Police at (800) 331-0008, text APD11 (27311), or call 911.</p>
+              <p>The final screen displays funding acknowledgments, trademark information, and copyright notices.</p>
+          </details>
+          <figcaption class="figcaption-video">
+            <span class="small-text-video">(no audio)</span>
             <em>See Something Say Something</em><br>
-            <span class="small-text">(no audio)<br>
-            Safety campaign running nationally at Amtrak stations. Won me a Telly Award.</span><br>
+            Safety campaign running nationally at Amtrak stations. Won me a Telly Award.
           </figcaption>
         </figure>
 
+<!-- raindrop card -->
         <figure class="video-card">
           <video controls preload="metadata" aria-label="raindrop animation">
             <source src="media/raindrop.mp4" type="video/mp4" >
             Your browser does not support embedded video.  <!-- error message will display only if playback is not supported -->
             <a href="media/raindrop.mp4">Download the video</a> instead!  <!-- download link will display if playback is not supported -->
           </video>
-          <figcaption><em>Raindrop</em><br>
-            <span class="small-text">(no audio)<br>
-            Flash animation built for ITE170: Multimedia Design.</span>
+          <details class="video-description"> 
+            <summary>video description: Raindrop</summary> 
+            <p>In this silent animation, a small gray raindrop falls against a black background. Upon impact, it creates a series of 
+              expanding, overlapping ripples that transition through purple, pink, yellow, green, and blue. The ripples grow until the 
+              lower portion of the frame becomes bright blue. A small black droplet then descends as the blue surface recedes, 
+              returning the composition to darkness.</p>
+          </details>
+          <figcaption class="figcaption-video">
+            <span class="small-text-video">(no audio)</span>
+            <em>Raindrop</em>
+            <br>Flash animation built for ITE170: Multimedia Design.
           </figcaption>
         </figure>
 
@@ -382,7 +441,7 @@ CSS stylesheet.
             My love song to pizza.<br>
             <span class="small-text">Written and performed by Ice Kittens.<br>
               Lyrics &amp; melody &copy;2016, K. Yockers</span>
-              <a href="media/pizza-party-lyrics.txt" download aria-label="Download Pizza Party lyrics">
+              <a href="docs/pizza-party-lyrics.txt" download aria-label="Download Pizza Party lyrics">
                 <span class="audio-transcript">download pizza party lyrics</span>
               </a> 
           </figcaption>
@@ -400,7 +459,7 @@ CSS stylesheet.
             A love song to my favorite <em>IT Crowd</em> weirdo: Maurice Moss.<br> 
             <span class="small-text">Written and performed by Ice Kittens.<br>
               Lyrics &amp; melody &copy;2016, K. Yockers</span>
-              <a href="media/moss-lyrics.txt" download aria-label="Download Moss lyrics">
+              <a href="docs/moss-lyrics.txt" download aria-label="Download Moss lyrics">
                 <span class="audio-transcript">download moss lyrics</span>
               </a> 
           </figcaption>
@@ -410,8 +469,10 @@ CSS stylesheet.
     </section> <!--/gallery section-->
   </main>
 
+
 <!--.................................................................................................................................-->
- 
+
+
 <!--  FOOTER  -->
   <!-- This section creates the footer container and adds the semantic email link.
   <footer>...</footer>        Contains the footer section
@@ -463,13 +524,10 @@ CSS stylesheet.
     </div>
   </footer>
 
-<!--.................................................................................................................................-->
-
 <!--  JAVASCRIPT  -->
-  <!--This section loads and executes the javascript that controls the mobile nav drawer, the hamburger button, 
-  and the hidden backdrop.
+  <!--This section loads and executes the javascript that controls the mobile nav drawer, the hamburger button, and the hidden backdrop.
   <script>...</script>  Loads and executes the script (js/script.js) -->
-  <script src="js/script.js"></script>
+  <script src="js/script.js"></script> 
   
 </body>
 </html>

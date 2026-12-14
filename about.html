@@ -1,5 +1,5 @@
 <!-- Github repo: https://github.com/kyockers/yockers-capstone
-Live link: https://kyockers.github.io/yockers-capstone/ -->
+Live link: https://kyockers.github.io/yockers-capstone/about.html -->
 
 <!DOCTYPE html>
 <html lang="en">
@@ -30,7 +30,9 @@ CSS stylesheet.
   <link rel="stylesheet" href="css/style.css">
 </head>
 
+
 <!--.................................................................................................................................-->
+
 
 <!-- This sections creates a container to hold the page's visible, content and assigns it the container style class. -->
 <body class="container">
@@ -41,7 +43,7 @@ CSS stylesheet.
   <header>...</header>          Creates the header container
   class="..."                   Assigns a style class
   <div>...</div>                Holds the brand logo and site navigation 
-  <a href="top">...</a>         Adss a back-to-top link to the logo 
+  <a href="#top">...</a>         Adss a back-to-top link to the logo 
   aria-label="..."              Gives the image-only link an accessible name
   <img src="...">               Loads the logo
   alt="..."                     Creates a description of the logo for screen readers -->
@@ -63,7 +65,9 @@ CSS stylesheet.
 
       <button type="button" class="menu-toggle" aria-expanded="false" aria-controls="primary-nav"
         aria-label="Open menu">
-        <span class="bar"></span><span class="bar"></span><span class="bar"></span>
+        <span class="bar" aria-hidden="true"></span>
+        <span class="bar" aria-hidden="true"></span>
+        <span class="bar" aria-hidden="true"></span>
       </button> 
 
 <!--  PRIMARY NAVIGATION  -->
@@ -74,18 +78,28 @@ CSS stylesheet.
       <li>...</li>            Holds a navigation link
       id="primary-nav"        Assigns the ID "primary-nav"
       aria-label="..."        Identifies the navigation for screen-readers
-      <a href="...">...</a>   Creates the link and adds link text -->
+      <a href="...">...</a>   Creates the link and adds link text 
+      aria-current="page"     Designates link as current page (for screen readers) -->
       <nav id="primary-nav" class="primary-nav" aria-label="primary navigation">
         <ul class="navlinks">
           <li><a href="index.html">home</a></li>          
-          <li><a href="about.html">about</a></li>
+          <li><a href="about.html" aria-current="page">about</a></li>
           <li><a href="services.html">skills</a></li>
-          <li><a href="gallery.html">portfolio</a></li>
+          <li><a href="gallery.html">portfolio</a></li>          
           <li><a href="contact.html">contact</a></li>
         </ul>
       </nav> 
     </div> 
-  </header>
+
+<!-- SCROLL PROGRESS INDICATOR -->
+    <!-- This section creates a scroll bar under the header that fills as the page scrolls down. 
+    <div class="scroll-track">...</div>   Holds the scroll bar
+    aria-hidden="true"                    Hides the bar from screen readers
+    <div class="scroll-progress">         Creates the scroll bar -->
+    <div class="scroll-track" aria-hidden="true">
+      <div class="scroll-progress"></div>
+    </div>
+  </header> <!-- /HEADER -->
 
 <!--  BACKDROP  -->
   <!-- This section creates a backdrop (used by script.js to close the navigation drawer). Backdrop is hidden on page load.
@@ -94,8 +108,8 @@ CSS stylesheet.
   hidden                Hides the backdrop -->
   <div class="nav-backdrop" hidden></div>
 
-<!--.................................................................................................................................-->
 
+<!--.................................................................................................................................-->
 
 
 <!--  MAIN  -->
@@ -123,7 +137,7 @@ The .xl-text span styles the opening greeting. The callout contains a title and 
     <section class="biography">
       <h2>an essential history of yours truly</h2>
       <div class="bio-grid">
-        <img src="img/bio-photo.jpg" class="bio-photo" alt="headshot photo of the page's author smiling happily">
+        <img src="img/about/bio-photo.jpg" class="bio-photo" alt="headshot photo of the page's author smiling happily">
         <p>
           <span class="xl-text">Hello, fine stranger!</span>
           <br><br>
@@ -239,8 +253,11 @@ The first answer includes an external link to the game's Wikipedia page.
     </section>
   </main>
 
+
+<!--.................................................................................................................................-->
 <!--.................................................................................................................................-->
  
+
 <!--  FOOTER  -->
   <!-- This section creates the footer container and adds the semantic email link.
   <footer>...</footer>        Contains the footer section
@@ -292,13 +309,10 @@ The first answer includes an external link to the game's Wikipedia page.
     </div>
   </footer>
 
-<!--.................................................................................................................................-->
-
 <!--  JAVASCRIPT  -->
-  <!--This section loads and executes the javascript that controls the mobile nav drawer, the hamburger button, 
-  and the hidden backdrop.
+  <!--This section loads and executes the javascript that controls the mobile nav drawer, the hamburger button, and the hidden backdrop.
   <script>...</script>  Loads and executes the script (js/script.js) -->
-  <script src="js/script.js"></script>
+  <script src="js/script.js"></script> 
   
 </body>
 </html>
