@@ -137,7 +137,19 @@ The website was tested at the following viewport widths:
 - Tailwind CSS: https://tailwindcss.com/
 - Formspree: https://formspree.io/
 - Social media icons: https://brand.github.com/brand-identity, https://brand.linkedin.com/downloads, https://www.meta.com/brand/resources/instagram/instagram-brand/
-- Stock images (customized by k. yockers): https://www.vectorstock.com/royalty-free-vectors/vectors-by_oculo, https://www.vectorstock.com/royalty-free-vectors/vectors-by_rshashank19
+
+### Stock Images
+
+Original vector artwork sourced from VectorStock:
+
+- [oculo](https://www.vectorstock.com/royalty-free-vectors/vectors-by_oculo)
+- [rshashank19](https://www.vectorstock.com/royalty-free-vectors/vectors-by_rshashank19)
+
+License: Pro license — commercial use.
+
+Vector artwork customized by Kimberley Yockers to fit the website's design.
+
+Copyright of the original artwork remains with the respective artists.
 
 ### AI Assistance
 
