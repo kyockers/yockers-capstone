@@ -13,7 +13,6 @@ The tone is professional but creative, reflecting both sides of my personality: 
 
 - Live website: https://kyockers.github.io/yockers-capstone/
 - GitHub repository: https://github.com/kyockers/yockers-capstone
-- Netlify: [FILL IN IF APPLICABLE]
 
 ## Website Pages
 
@@ -142,25 +141,30 @@ The website was tested at the following viewport widths:
 
 ### AI Assistance
 
-[FILL IN: Describe how ChatGPT was used for brainstorming, image generation, technical explanations, troubleshooting, and development assistance, as applicable.]
+ChatGPT assisted with:
+- Code debugging
+- Organization assistance
+- Content generation: About pop-quiz titles & answers,  
+- General tutoring (i.e. patiently explaining how to fix the same three layout issues countless times)
+- Creating my new robot best friend. He actually tells me jokes in css! 
 
 ## Final Reflection
 
 ### What is the strongest part of your final site and why?
 
-[FILL IN]
+I think thethe About Page, specifially the Pop Quiz, is my best work on the site. It has everything I like to make, and it came out even better than i had imagined! I now officially love making custom svgs and animating them! I also learned a ton while getting the answer toggles to work correctly. I'm so happy with how it turned out, it's one of my favorite parts of the entire site!  
 
 ### What did you learn about responsive design and interactivity this semester?
 
-[FILL IN]
+I learned that Tailwind makes responsive design approximately ONE BILLION times easier. Text sizing, especially, is a dream compared to clamps, which took me literally all semester to reliably work out how to use. (I have finally worked out a system that makes the process fairly painless). I can't wait until I'm more comfortable with it and can incorporate it into custom CSS styling, too.
 
 ### Which piece of feedback changed your approach the most?
 
-[FILL IN]
+Funny enough, it was probably the feedback about separating my comments from the working code better. It made me think about what the comments are actually for: a guide for the next poor fellow who has to take the project over. I still probably wrote WAYYYY too much, but i kept a home-made comment cheat sheet so i could copy and paste as much as possible. It did make things faster, but the problem was that my commenting style changed with pretty much every assignment so it was very piecemeal. I do think a program that fills comment for you would be INCREDIBLE. Has anyone made that yet?? If not, i officially claim the idea.  
 
 ### If you had another month, what would you add or refine next?
 
-[FILL IN]
+I would work more on the homepage first. It was the first one I made, and I have learned a ton since then so it could probably use a once-over. It could use different content, I think, more focused on what the site is for (landing me a job!). I also plan to update the portfolio gallery with more examples, and add pop-ups to all the images so you can see them better, and scroll through like a slideshow if you want. 
 
 ## Author
 
