@@ -33,7 +33,7 @@
 borders. */
 *, *::before, *::after {
   box-sizing: border-box;         /* padding and border do not add to container dimensions */
-  /*-- border: 1px solid fuchsia;    debug style */
+   /*--border: 1px solid fuchsia;    debug style */
 }
 
 /* This selector ruleset sets the default text color to dark grey and removes default margins. */
@@ -238,6 +238,30 @@ turns purple and text turns white. */
 turns yellow. */
 .primary-nav .navlinks a:active {
   color: var(--pacman);                 /* yellow text */
+}
+
+
+/*                           */
+/* SCROLL PROGRESS INDICATOR */
+/*                           */
+/* This ruleset styles the background of the scroll progress bar. The bar sits directly under the page header, and spans the full 
+ width of teh window. Prograss bar is yellow. */
+.scroll-track {
+  position: absolute;         /* scroll bar sits under the header */
+  z-index: 10;                 /* keeps progress bar above header background */
+  bottom: 0;                  /* aligns bar to bottom edge of header */
+  left: 0;                    /* aligns bar to left edge of header */
+  width: 100%;                /* spans full header width */
+  height: 5px;                /* sets bar thickness */
+  background: var(--sunset);  /* purple background */
+}
+
+/* This ruleset styles the progress bar. The scroll bar grows horizontally as the page scrolls down. */
+.scroll-progress {
+  width: 0;                     /* starts invisible */
+  height: 100%;                 /* fills height of the scroll track */
+  background: var(--pacman);    /* yellow fill */
+  border-radius: 2px;           /* rounded corners */
 }
 
 
@@ -824,6 +848,11 @@ window. Gallery has generous vertical padding, and is horizontally centered. */
   background-color: var(--fog);   /* off-white background */
 }
 
+/* This ruleset styles a group of text. Adds strikethrough. */
+.strikethru {
+  text-decoration: line-through;    /* text is crossed out */
+}
+
 /* This class selector styles the gallery's responsive grid. The grid has a max width of 1100px. Gallery cards are centered and 
 evenly spaced in columns that resize to fit the window. */
 .gallery-grid {
@@ -936,7 +965,7 @@ audio {
   display: block;         /* image sits on its own line */
   width: 100%;            /* image fills container width */
   aspect-ratio: 1 / 1;    /* sets the image box to a square */
-  object-fit: contain;    /* image fits to container */
+  object-fit: cover;      /* image crops to container */
   height: auto;           /* image height adjusts with container */ /* prevents image distortion */
   max-width: 300px;       /* keeps image from getting too big on large displays */  
   margin: 0 auto;         /* horizontally centered */
@@ -1002,14 +1031,51 @@ figcaption {
 .small-text {
   display: flex;            /* flex display */
   flex-direction: column;   /* content stacks */
-  margin-top: 10px;         /* top margin only */
+  margin-bottom: 10px;         /* top margin only */
   font-size: 0.8em;         /* smaller text */
   line-height: 1.5;         /* slighlty larger line spacing */   
 }
 
-/* This ruleset styles a group of text. Adds strikethrough. */
-.strikethru {
-  text-decoration: line-through;    /* text is crossed out */
+/* This ruleset styles the informational text under gallery images. Text is medium-sized with a top margin and horzontal padding. */
+.figcaption-video {
+  font-size: 1rem;        /* medium-sized text */
+  margin: 0;       /* large top margin */
+  padding: 0 10px;        /* padding on left and right */
+  line-height: 1.4;       /* medium line spacing */ 
+}
+
+/* This ruleset styles the gallery text descriptions. Text is small with slightly increased line height, and a top margin. */
+.small-text-video {
+  display: flex;            /* flexbox container */
+  flex-direction: column;   /* stacks content vertically */
+  margin-bottom: 7px;                /* removes all margins */
+  font-size: 0.8em;         /* smaller text */
+  line-height: 1.5;         /* slightly increased line spacing */
+  color: var(--sunrise);
+}
+
+/* Styles the expandable video description. */
+.video-description {
+  font-size: 14px;
+  text-align: center;
+  padding: 0;
+}
+
+/* Styles the clickable description heading. */
+.video-description summary {
+  color: var(--sunrise);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.video-description p {
+  font-size: 14px;
+  text-align: left;
+  padding: 10px;
+}
+
+.video-description ul {
+  text-align: left;
 }
 
 /* This ruleset styles the "download lyrics" text under linked gallery images. Text is small, purple, semi-bold, monospace font with 
@@ -1282,7 +1348,6 @@ becomes larger and darker. */
   box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);  /* larger, darker drop shadow */
 }
 
-
 .skill-card h3 {
   color: var(--sunset);
   margin: 10px auto;
@@ -1427,10 +1492,6 @@ and no underline. */
   margin: auto;     
   color: var(--pacman);                
 }
-
-
-
-
 
 /* 
 ==================================
@@ -1607,6 +1668,7 @@ with tightened line spacing. Responsive text sizing. */
     visibility: visible;   /* drawer is visible and interactive */
   }
 
+
 /* 4. Stack the links vertically inside the drawer */
   /* This descendant selector changes the mobile navigation layout from a row to an evenly spaced column. 
   The drawer's height adjusts automatically to fit its content. */
@@ -1638,6 +1700,11 @@ with tightened line spacing. Responsive text sizing. */
   .primary-nav .navlinks a:active {
     color: var(--pacman);   /* yellow text */
   }
+
+  /* This ruleset hides the header scroll bar when the mobile nav is open. */
+  .menu-open .scroll-track {
+  visibility: hidden;          /* hides scroll bar while navigation is open */
+}
 
 /* 5. The translucent backdrop */
   /* This class selector styles the backdrop (close-menu trigger) behind the open drawer. Backdrop covers the 
@@ -1787,6 +1854,25 @@ focus-visible elements to highlight selected content.  Improves site accessibili
 /*++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++*/
 /*++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++*/
 
+/* 
+==================================
+.......   PAGE TRANSITION   ........
+================================== 
+*/
+/* This ruleset gradually fades in apage's main content when it loads. */
+main {
+  animation: page-enter 0.35s ease-out;
+}
+
+/* These keyframes transition the main content from transparent to fully opaque. */
+@keyframes page-enter {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
 
 /* 
 ==================================
